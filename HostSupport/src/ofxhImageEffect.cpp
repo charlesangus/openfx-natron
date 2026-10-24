@@ -653,7 +653,6 @@ namespace OFX {
       , _clipPrefsDirty(other._clipPrefsDirty)
       , _continuousSamples(other._continuousSamples)
       , _frameVarying(other._frameVarying)
-      , _outputPreMultiplication(other._outputPreMultiplication)
       , _outputFielding(other._outputFielding)
       , _outputFrameRate(other._outputFrameRate)
       {
@@ -2644,7 +2643,6 @@ namespace OFX {
         std::string deepestBitDepth = kOfxBitDepthNone;
         std::string mostComponents  = kOfxImageComponentNone;       
         double frameRate = getFrameRate(); //< default to the project frame rate
-        std::string premult;
         for(std::map<std::string, ClipInstance*>::iterator it=_clips.begin();
             it!=_clips.end();
             ++it) {
@@ -2661,18 +2659,8 @@ namespace OFX {
             rawComp = clip->findSupportedComp(rawComp); // turn that into a comp the plugin expects on that clip
 
             const std::string &rawDepth = clip->getUnmappedBitDepth();
-            const std::string &rawPreMult = clip->getPremult();            
-              
+
             if(isChromaticComponent(rawComp)) {
-              // Note: first chromatic input gives the default output premult too, even if not connected
-              // (else the output of generators may be opaque even if the host default is premultiplied)
-              if(rawComp == kOfxImageComponentRGBA && (connected || premult.empty())) {
-                if(rawPreMult == kOfxImagePreMultiplied)
-                  premult = kOfxImagePreMultiplied;
-                else if(rawPreMult == kOfxImageUnPreMultiplied && premult != kOfxImagePreMultiplied)
-                  premult = kOfxImageUnPreMultiplied;
-              }
-                
               if(connected) {
                 //Update deepest bitdepth and most components only if the infos are relevant, i.e: only if the clip is connected
                 hasSetCompsAndDepth = true;
@@ -2724,10 +2712,6 @@ namespace OFX {
                   
               clip->setPixelDepth(depth);
               clip->setComponents(comp);
-              if(clip->isOutput() && premult.empty() &&
-                 (comp == kOfxImageComponentRGBA || comp == kOfxImageComponentAlpha)) {
-                premult = kOfxImagePreMultiplied;
-              }
             }
             else {                 
               comp  = rawComp;
@@ -2743,12 +2727,6 @@ namespace OFX {
             clip->setComponents(rawComp);
           }
         }
-        // default to a reasonable value if there is no input
-        if (premult.empty()) {
-          premult = kOfxImageOpaque;
-        }
-        // set output premultiplication
-        _outputPreMultiplication = premult;
       }
 
       /// Initialise the clip preferences arguments, override this to do
@@ -2779,7 +2757,9 @@ namespace OFX {
         bool multiBitDepth = canCurrentlyHandleMultipleClipDepths();
 
         outArgs.setStringProperty(kOfxImageClipPropFieldOrder, _outputFielding);
-        outArgs.setStringProperty(kOfxImageEffectPropPreMultiplication, _outputPreMultiplication);
+        // The slot exists so plugin setters succeed; the host never reads it back because
+        // premultiplication is supplied per input clip, not derived or propagated.
+        outArgs.setStringProperty(kOfxImageEffectPropPreMultiplication, kOfxImageUnPreMultiplied);
 
         /// now add the clip gubbins to the out args
         double projectPAR = getProjectPixelAspectRatio();
@@ -2944,11 +2924,10 @@ namespace OFX {
 
         _outputFrameRate           = outArgs.getDoubleProperty(kOfxImageEffectPropFrameRate);
         _outputFielding            = outArgs.getStringProperty(kOfxImageClipPropFieldOrder);
-        _outputPreMultiplication   = outArgs.getStringProperty(kOfxImageEffectPropPreMultiplication);
         _continuousSamples = outArgs.getIntProperty(kOfxImageClipPropContinuousSamples) != 0;
         _frameVarying      = outArgs.getIntProperty(kOfxImageEffectFrameVarying) != 0;
 #       ifdef OFX_DEBUG_ACTIONS
-          std::cout << _outputFrameRate<<","<<_outputFielding<<","<<_outputPreMultiplication<<","<<_continuousSamples<<","<<_frameVarying<<std::endl;
+          std::cout << _outputFrameRate<<","<<_outputFielding<<","<<_continuousSamples<<","<<_frameVarying<<std::endl;
 #       endif
 
         _clipPrefsDirty  = false;

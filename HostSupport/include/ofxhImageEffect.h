@@ -436,7 +436,6 @@ namespace OFX {
         bool                                          _clipPrefsDirty; ///< do we need to re-run the clip prefs action
         bool                                          _continuousSamples; ///< set by clip prefs
         bool                                          _frameVarying; ///< set by clip prefs
-        std::string                                   _outputPreMultiplication;  ///< set by clip prefs
         std::string                                   _outputFielding;  ///< set by clip prefs
         double                                        _outputFrameRate; ///< set by clip prefs
 #       ifdef OFX_SUPPORTS_METADATA
@@ -482,9 +481,6 @@ namespace OFX {
 
         /// get output fielding as set in the clip preferences action.
         const std::string &getOutputFielding() const {return _outputFielding; }
-
-        /// get output fielding as set in the clip preferences action.
-        const std::string &getOutputPreMultiplication() const {return _outputPreMultiplication; }
 
         /// get the output frame rate, as set in the clip prefences action.
         double getOutputFrameRate() const {return _outputFrameRate;}
@@ -907,7 +903,6 @@ namespace OFX {
         ///     - pixel aspect ratio
         /// It will also set on the effect itselff
         ///     - whether it is continuously samplable
-        ///     - the premult state of the output
         ///     - whether the effect is frame varying
         ///     - the fielding of the output clip
         ///
