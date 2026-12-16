@@ -347,42 +347,42 @@ namespace OFX {
   }
 #endif
     
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief When set to true, the parameter is specific to an effect instance of the plug-in and should have a
-     unique representation for each instance. See descripton of kNatronOfxImageEffectContextTracker for more details
+     unique representation for each instance. See descripton of kNucleonOfxImageEffectContextTracker for more details
      on multiple instances and difference between shared and specific parameters.*/
   void
     ParamDescriptor::setInstanceSpecific(bool isSpecific)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropIsInstanceSpecific, (int)isSpecific, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropIsInstanceSpecific, (int)isSpecific, false);
   }
 
   /*Indicates if the plug-in description is written in markdown or plain-text otherwise */
   void
     ParamDescriptor::setDescriptionIsMarkdown(bool markdown)
   {
-    _paramProps.propSetInt(kNatronOfxPropDescriptionIsMarkdown, (int)markdown, 0, false);
+    _paramProps.propSetInt(kNucleonOfxPropDescriptionIsMarkdown, (int)markdown, 0, false);
   }
 
   void
     ParamDescriptor::setInViewportLayoutHint(const ELayoutHint layoutHint, int padWidth)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextLayoutHint, static_cast<int>(layoutHint), false);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextLayoutHint, static_cast<int>(layoutHint), false);
     if (layoutHint == eLayoutHintNoNewLine) {
-      _paramProps.propSetInt(kNatronOfxParamPropInViewerContextLayoutPadWidth, padWidth, false);
+      _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextLayoutPadWidth, padWidth, false);
     }
   }
 
   void
     ParamDescriptor::setInViewportLabel(const std::string& label)
   {
-    _paramProps.propSetString(kNatronOfxParamPropInViewerContextLabel, label, 0);
+    _paramProps.propSetString(kNucleonOfxParamPropInViewerContextLabel, label, 0);
   }
 
   void
     ParamDescriptor::setInViewportIsSecret(bool secret)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextSecret, (int)secret);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextSecret, (int)secret);
   }
 #endif
 
@@ -755,7 +755,7 @@ namespace OFX {
   {
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /**
    * @brief Set as the
    **/
@@ -773,7 +773,7 @@ namespace OFX {
         i = 2;
         break;
     }
-    _paramProps.propSetInt(kNatronOfxParamPropTypeRectangle, i, 0, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropTypeRectangle, i, 0, false);
   }
 #endif
   
@@ -830,13 +830,13 @@ namespace OFX {
   {
   }
   
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /**
    * @brief Set the (1-based) matrix row
    **/
   void Double3DParamDescriptor::setMatrixRow(int rowIndex)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropDoubleTypeMatrix3x3, rowIndex, 0, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropDoubleTypeMatrix3x3, rowIndex, 0, false);
   }
 #endif
 
@@ -1028,23 +1028,23 @@ namespace OFX {
     _paramProps.propSetInt(kOfxParamPropDefault, int(v));
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
-  /*If called, the parameter will be defined as an action in the host viewport toolbar. The parameter should be added to a group on which the property kNatronOfxParamPropInViewerContextIsInToolbar was set to 1 */
+#ifdef OFX_EXTENSIONS_NUCLEON
+  /*If called, the parameter will be defined as an action in the host viewport toolbar. The parameter should be added to a group on which the property kNucleonOfxParamPropInViewerContextIsInToolbar was set to 1 */
   void BooleanParamDescriptor::setAsInViewportToolbuttonAction()
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextIsInToolbar, 1);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextIsInToolbar, 1);
   }
 
   void BooleanParamDescriptor::setAsToggableButton()
   {
-    _paramProps.propSetInt(kNatronOfxBooleanParamPropIsToggableButton, 1);
+    _paramProps.propSetInt(kNucleonOfxBooleanParamPropIsToggableButton, 1);
   }
 
   /*If called, the host can add an entry in the shortcut editor for this parameter when the user is using the viewport.
    The default value for the shortcut may be specified on the ImageEffectDescriptor by calling the function setDefaultParamInViewportShortcut()*/
   void BooleanParamDescriptor::setInViewportCanHaveShortcut()
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextCanHaveShortcut, 1);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextCanHaveShortcut, 1);
   }
 
 #endif
@@ -1097,7 +1097,7 @@ namespace OFX {
         _paramProps.propSetString(kOfxParamPropHint, hint);
       }
     }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (_paramProps.propExists(kOfxParamPropChoiceEnum)) {
       _paramProps.propSetString(kOfxParamPropChoiceEnum, optionEnum.empty() ? optionLabel : optionEnum, nCurrentValues);
     }
@@ -1134,7 +1134,7 @@ namespace OFX {
         _paramProps.propReset(kOfxParamPropChoiceLabelOption);
       }
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       if (_paramProps.propGetDimension(kOfxParamPropChoiceEnum, false) > 0) {
         _paramProps.propReset(kOfxParamPropChoiceEnum);
       }
@@ -1151,7 +1151,7 @@ namespace OFX {
         }
       }
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       if (_paramProps.propExists(kOfxParamPropChoiceEnum)) {
         if (!newEntriesEnum.empty()) {
           _paramProps.propSetStringN(kOfxParamPropChoiceEnum, newEntriesEnum, false);
@@ -1166,11 +1166,11 @@ namespace OFX {
   }
 
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief whether the menu should be cascading, and each option contains a slash-separated path to the item, defaults to false. */
   void ChoiceParamDescriptor::setCascading(const bool v)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropChoiceCascading, v, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropChoiceCascading, v, false);
   }
 
 #endif
@@ -1307,17 +1307,17 @@ namespace OFX {
   }
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   void GroupParamDescriptor::setAsDialog()
   {
-    _paramProps.propSetInt(kNatronOfxGroupParamPropIsDialog, 1, false);
+    _paramProps.propSetInt(kNucleonOfxGroupParamPropIsDialog, 1, false);
   }
 
   void
     GroupParamDescriptor::setAsInViewportToolbutton(bool canHaveShortcut)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextIsInToolbar, 1, false);
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextCanHaveShortcut, (int)canHaveShortcut, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextIsInToolbar, 1, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextCanHaveShortcut, (int)canHaveShortcut, false);
   }
 #endif
   ////////////////////////////////////////////////////////////////////////////////
@@ -1329,11 +1329,11 @@ namespace OFX {
   {
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 
   void PageParamDescriptor::setAsInViewportToolbar()
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextIsInToolbar, 1, 0);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextIsInToolbar, 1, 0);
   }
 #endif
 
@@ -1353,12 +1353,12 @@ namespace OFX {
   {
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /*If called, the host can add an entry in the shortcut editor for this parameter when the user is using the viewport.
    The default value for the shortcut may be specified on the ImageEffectDescriptor by calling the function setDefaultParamInViewportShortcut()*/
   void PushButtonParamDescriptor::setInViewportCanHaveShortcut()
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextCanHaveShortcut, 1, 0);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextCanHaveShortcut, 1, 0);
   }
 #endif
 
@@ -1386,15 +1386,15 @@ namespace OFX {
     _paramProps.propSetDoubleN(kOfxParamPropParametricRange, r, 2);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   bool ParametricParamDescriptor::supportsPeriodic()
   {
-    return _paramProps.propExists(kNatronOfxParamPropParametricIsPeriodic);
+    return _paramProps.propExists(kNucleonOfxParamPropParametricIsPeriodic);
   }
 
   void ParametricParamDescriptor::setPeriodic(bool periodic)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropParametricIsPeriodic, (int)periodic, 0, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropParametricIsPeriodic, (int)periodic, 0, false);
   }
 #endif
 
@@ -1943,17 +1943,17 @@ namespace OFX {
     return v;
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /*Set the label of the parameter that should be displayed on the host viewport*/
   void Param::setInViewportLabel(const std::string& label)
   {
-    _paramProps.propSetString(kNatronOfxParamPropInViewerContextLabel, label, false);
+    _paramProps.propSetString(kNucleonOfxParamPropInViewerContextLabel, label, false);
   }
 
-  /*Set whether the parameter should be secret or not in the host viewport. This is only relevant if the parameter has been added to the kNatronOfxImageEffectPropInViewerContextParamsOrder property on the image effect descriptor.*/
+  /*Set whether the parameter should be secret or not in the host viewport. This is only relevant if the parameter has been added to the kNucleonOfxImageEffectPropInViewerContextParamsOrder property on the image effect descriptor.*/
   void Param::setInViewportIsSecret(bool secret)
   {
-    _paramProps.propSetInt(kNatronOfxParamPropInViewerContextSecret, (int)secret, false);
+    _paramProps.propSetInt(kNucleonOfxParamPropInViewerContextSecret, (int)secret, false);
   }
 
 #endif
@@ -3374,7 +3374,7 @@ namespace OFX {
     v = _paramProps.propGetString(kOfxParamPropChoiceOption, ix);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   void ChoiceParam::setEnum(int item, const std::string &name)
   {
     _paramProps.propSetString(kOfxParamPropChoiceEnum, name, item, false);
@@ -3397,7 +3397,7 @@ namespace OFX {
 #else
     unused(optionsHints);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (optionsNames) {
       _paramProps.propGetStringN(kOfxParamPropChoiceEnum, optionsNames, false);
     }
@@ -3434,7 +3434,7 @@ namespace OFX {
         _paramProps.propSetString(kOfxParamPropHint, hint);
       }
     }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (_paramProps.propExists(kOfxParamPropChoiceEnum)) {
       _paramProps.propSetString(kOfxParamPropChoiceEnum, optionEnum.empty() ? optionLabel : optionEnum, nCurrentValues);
     }
@@ -3466,7 +3466,7 @@ namespace OFX {
         _paramProps.propReset(kOfxParamPropChoiceLabelOption);
       }
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       if (_paramProps.propGetDimension(kOfxParamPropChoiceEnum, false) > 0) {
         _paramProps.propReset(kOfxParamPropChoiceEnum);
       }
@@ -3483,7 +3483,7 @@ namespace OFX {
         }
       }
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       if (_paramProps.propExists(kOfxParamPropChoiceEnum)) {
         if (!newEntriesEnum.empty()) {
           _paramProps.propSetStringN(kOfxParamPropChoiceEnum, newEntriesEnum, false);
@@ -3506,11 +3506,11 @@ namespace OFX {
     setValue(v);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief whether the menu should be cascading, and each option contains a slash-separated path to the item, defaults to false. */
     bool ChoiceParam::getIsCascading()
     {
-        bool v = _paramProps.propGetInt(kNatronOfxParamPropChoiceCascading, false) != 0;
+        bool v = _paramProps.propGetInt(kNucleonOfxParamPropChoiceCascading, false) != 0;
         return v;
     }
 

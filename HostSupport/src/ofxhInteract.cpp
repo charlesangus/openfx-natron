@@ -35,8 +35,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "nuke/fnPublicOfxExtensions.h"
 #include "nuke/fnOfxExtensions.h"
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 // ofx host
@@ -61,8 +61,8 @@ namespace OFX {
       static const Property::PropSpec interactDescriptorStuffs[] = {
         { kOfxInteractPropHasAlpha , Property::eInt, 1, true, "0" },
         { kOfxInteractPropBitDepth , Property::eInt, 1, true, "0" },
-#     ifdef OFX_EXTENSIONS_NATRON
-        { kNatronOfxInteractColourPicking, Property::eInt, 1, false, "0" },
+#     ifdef OFX_EXTENSIONS_NUCLEON
+        { kNucleonOfxInteractColourPicking, Property::eInt, 1, false, "0" },
 #     endif
         Property::propSpecEnd
       };
@@ -126,8 +126,8 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
         { kOfxPropOverlayColour , Property::eDouble, 0, true, "1.0f" }, // dimension may be 0 or 3
 #endif
-#     ifdef OFX_EXTENSIONS_NATRON
-        { kNatronOfxInteractColourPicking, Property::eInt, 1, false, "0" },
+#     ifdef OFX_EXTENSIONS_NUCLEON
+        { kNucleonOfxInteractColourPicking, Property::eInt, 1, false, "0" },
 #     endif
         Property::propSpecEnd
       };
@@ -139,8 +139,8 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
         { kFnOfxImageEffectPropView, Property::eInt, 1, false, "0" },
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-        { kNatronOfxPropPickerColour, Property::eDouble, 4, false, "-1.0f" },
+#ifdef OFX_EXTENSIONS_NUCLEON
+        { kNucleonOfxPropPickerColour, Property::eDouble, 4, false, "-1.0f" },
         { kOfxInteractPropScreenPixelRatio, Property::eDouble, 1, false, "1.f" },
 #endif
         { kOfxInteractPropBackgroundColour , Property::eDouble, 3, false, "0.0f" },
@@ -176,7 +176,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
         _properties.setGetHook(kOfxPropOverlayColour,this);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         _properties.setGetHook(kOfxInteractPropScreenPixelRatio, this);
 #endif
         _argProperties.setGetHook(kOfxInteractPropPixelScale, this);
@@ -272,7 +272,7 @@ namespace OFX {
           return first[index];
         }
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         else if (name == kOfxInteractPropScreenPixelRatio) {
           return getScreenPixelRatio();
         }
@@ -327,7 +327,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                  , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                  , const OfxRGBAColourD* colourPicker
 #endif
                                  )
@@ -345,12 +345,12 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
         props.setIntProperty(kFnOfxImageEffectPropView,view);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         if (colourPicker) {
-          props.setDoublePropertyN(kNatronOfxPropPickerColour, (const double*)colourPicker, 4);
+          props.setDoublePropertyN(kNucleonOfxPropPickerColour, (const double*)colourPicker, 4);
         } else {
           const double noColor[4] = { -1., -1., -1., -1.};
-          props.setDoublePropertyN(kNatronOfxPropPickerColour, noColor, 4);
+          props.setDoublePropertyN(kNucleonOfxPropPickerColour, noColor, 4);
         }
         props.setDoubleProperty(kOfxInteractPropScreenPixelRatio, getScreenPixelRatio());
 #endif
@@ -389,7 +389,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                      , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                      , const OfxRGBAColourD* colourPicker
 #endif
                                      )
@@ -403,7 +403,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -415,7 +415,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           const OfxRGBAColourD* colourPicker,
 #endif
                                           const OfxPointD &penPos,
@@ -431,7 +431,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -444,7 +444,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                       int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                       const OfxRGBAColourD* colourPicker,
 #endif
                                       const OfxPointD &penPos,
@@ -460,7 +460,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -473,7 +473,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                         int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                         const OfxRGBAColourD* colourPicker,
 #endif
                                         const OfxPointD &penPos,
@@ -489,7 +489,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -502,7 +502,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                         int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                         const OfxRGBAColourD* colourPicker,
 #endif
                                         int     key,
@@ -517,7 +517,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -530,7 +530,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                       int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                       const OfxRGBAColourD* colourPicker,
 #endif
                                       int     key,
@@ -545,7 +545,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -558,7 +558,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           const OfxRGBAColourD* colourPicker,
 #endif
                                           int     key,
@@ -573,7 +573,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -586,7 +586,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           , const OfxRGBAColourD* colourPicker
 #endif
                                           )
@@ -600,7 +600,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );
@@ -612,7 +612,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           , const OfxRGBAColourD* colourPicker
 #endif
         )
@@ -623,7 +623,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                     , view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                     , colourPicker
 #endif
                     );

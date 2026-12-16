@@ -67,7 +67,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
     int             view;              /**< @brief The current effect view to draw onto */
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     bool            hasPickerColour;   /**< @brief If true, the pickerColour is valid and may be used */
     OfxRGBAColourD  pickerColour;      /**< @brief The picked colour */
 
@@ -231,7 +231,7 @@ namespace OFX {
     /** @brief Swap a buffer in the case of a double bufferred interact, this is possibly a silly one */
     void swapBuffers(void) const;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief Sets wether the interact uses an additional colour picking value in the inArgs of its actions. */
     void setColourPicking(bool useColourPicking);
 #endif
@@ -467,7 +467,7 @@ namespace OFX {
     virtual Interact* createInstance(OfxInteractHandle handle, ImageEffect *effect) = 0;
     bool getHasAlpha() const;
     int getBitDepth() const;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief Sets wether the interact uses an additional colour picking value in the inArgs of its actions. */
     void setColourPicking(bool useColourPicking);
 #endif

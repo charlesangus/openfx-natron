@@ -107,7 +107,7 @@ namespace OFX {
 
         const std::string &getHint() const;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // Is the hint string encoded in markdown instead of plain-text ?
         bool isHintInMarkdown() const;
 #endif
@@ -243,7 +243,7 @@ namespace OFX {
         /// callback which should set evaluate on change
         virtual void setEvaluateOnChange();
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         /// callback which should update the label on the viewport
         virtual void setInViewportLabel();
 
@@ -703,7 +703,7 @@ namespace OFX {
             return 0;
         }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // get the list of parameters (name) in the order they should appear in the host viewport
         virtual bool isInViewportParam(const std::string& paramName) const;
 #endif

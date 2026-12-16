@@ -41,8 +41,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "ofxhParam.h"
 #include "ofxhMemory.h"
 #include "ofxhInteract.h"
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 #ifdef _MSC_VER
@@ -228,7 +228,7 @@ namespace OFX {
         /// via tiling or some such
         bool getHostFrameThreading() const;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // Indicates if a plug-in can make use of multiple CPU threads within a single call
         // of the kOfxImageEffectActionRender action, for instance
         // by using the multi-thread suite.
@@ -307,7 +307,7 @@ namespace OFX {
         int getViewInvariance() const;
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         /// does this effect handle distortion functions
         bool canDistort() const;
 
@@ -571,7 +571,7 @@ namespace OFX {
         //
         // live parameters
         //
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         virtual const std::vector<std::string>& getUserCreatedPlanes() const;
 #endif
 
@@ -695,12 +695,12 @@ namespace OFX {
 #     ifdef OFX_SUPPORTS_OPENGLRENDER
         // attach/detach OpenGL context
         virtual OfxStatus contextAttachedAction(
-#                                              ifdef OFX_EXTENSIONS_NATRON
+#                                              ifdef OFX_EXTENSIONS_NUCLEON
                                                 void* &contextData
 #                                              endif
                                                 );
         virtual OfxStatus contextDetachedAction(
-#                                              ifdef OFX_EXTENSIONS_NATRON
+#                                              ifdef OFX_EXTENSIONS_NUCLEON
                                                 void* contextData
 #                                              endif
                                                 );
@@ -716,7 +716,7 @@ namespace OFX {
                                             bool     interactiveRender,
 #                                    ifdef OFX_SUPPORTS_OPENGLRENDER
                                             bool     openGLRender,
-#                                         ifdef OFX_EXTENSIONS_NATRON
+#                                         ifdef OFX_EXTENSIONS_NUCLEON
                                             void*    contextData,
 #                                         endif
 #                                    endif
@@ -735,7 +735,7 @@ namespace OFX {
                                        bool     interactiveRender,
 #                                    ifdef OFX_SUPPORTS_OPENGLRENDER
                                        bool     openGLRender,
-#                                     ifdef OFX_EXTENSIONS_NATRON
+#                                     ifdef OFX_EXTENSIONS_NUCLEON
                                        void*    contextData,
 #                                     endif
 #                                    endif
@@ -763,7 +763,7 @@ namespace OFX {
                                           bool     interactiveRender,
 #                                    ifdef OFX_SUPPORTS_OPENGLRENDER
                                           bool     openGLRender,
-#                                       ifdef OFX_EXTENSIONS_NATRON
+#                                       ifdef OFX_EXTENSIONS_NUCLEON
                                           void*    contextData,
 #                                       endif
 #                                    endif
@@ -784,7 +784,7 @@ namespace OFX {
                                              double transform[9]);
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         /// call the get distortion action at the given time
         virtual OfxStatus getInverseDistortionAction(OfxTime time,
                                               const std::string& field,
@@ -931,7 +931,7 @@ namespace OFX {
         virtual OfxStatus getViewName(int viewIndex, const char** name) const = 0;
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // get the list of parameters (name) in the order they should appear in the host viewport
         virtual bool isInViewportParam(const std::string& paramName) const;
 #endif

@@ -157,12 +157,12 @@ namespace OFX {
     return true;
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief Sets wether the interact uses an additional colour picking value in the inArgs of its actions. */
   void
     Interact::setColourPicking(bool useColourPicking)
   {
-    _interactProperties.propSetInt(kNatronOfxInteractColourPicking, (int)useColourPicking, 0, false);
+    _interactProperties.propSetInt(kNucleonOfxInteractColourPicking, (int)useColourPicking, 0, false);
   }
 #endif
 
@@ -342,12 +342,12 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
     view          = props.propGetInt(kFnOfxImageEffectPropView, 0, false);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     pickerColour.r = pickerColour.g = pickerColour.b = pickerColour.a = -1.;
-    if ( !props.propExists(kNatronOfxPropPickerColour) ) {
+    if ( !props.propExists(kNucleonOfxPropPickerColour) ) {
       hasPickerColour = false;
     } else {
-      props.propGetDoubleN(kNatronOfxPropPickerColour, &pickerColour.r, 4, false);
+      props.propGetDoubleN(kNucleonOfxPropPickerColour, &pickerColour.r, 4, false);
       hasPickerColour = (pickerColour.r != -1. || pickerColour.g != -1. || pickerColour.b != -1. || pickerColour.a != -1.);
     }
     screenPixelRatio = 1.;
@@ -419,11 +419,11 @@ namespace OFX {
     return _props->propGetInt(kOfxInteractPropBitDepth, 0, false);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief Sets wether the interact uses an additional colour picking value in the inArgs of its actions. */
   void InteractDescriptor::setColourPicking(bool useColourPicking)
   {
-    _props->propSetInt(kNatronOfxInteractColourPicking, (int)useColourPicking, 0, false);
+    _props->propSetInt(kNucleonOfxInteractColourPicking, (int)useColourPicking, 0, false);
   }
 #endif
 

@@ -36,8 +36,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifdef OFX_EXTENSIONS_NUKE
 #include "nuke/fnPublicOfxExtensions.h"
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 // ofx host
@@ -139,11 +139,11 @@ namespace OFX {
         return _properties.getStringProperty(kOfxParamPropHint, 0);
       }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       // Is the hint string encoded in markdown instead of plain-text ?
       bool Base::isHintInMarkdown() const
       {
-        return _properties.getIntProperty(kNatronOfxPropDescriptionIsMarkdown) != 0;
+        return _properties.getIntProperty(kNucleonOfxPropDescriptionIsMarkdown) != 0;
       }
 #endif
 
@@ -290,13 +290,13 @@ namespace OFX {
           { kOfxParamPropLayoutHint,  Property::eInt, 1, false, "0" },
           { kOfxParamPropLayoutPadWidth,  Property::eInt, 1, false, "0" },
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxParamPropIsInstanceSpecific, Property::eInt, 1, false, "0"},
-          { kNatronOfxPropDescriptionIsMarkdown,            Property::eInt,     1, false, "0" },
-          { kNatronOfxParamPropInViewerContextLayoutHint,            Property::eInt,     1, false, "0" },
-          { kNatronOfxParamPropInViewerContextLayoutPadWidth,            Property::eInt,     1, false, "3" },
-          { kNatronOfxParamPropInViewerContextLabel,            Property::eString,     1, false, "" },
-          { kNatronOfxParamPropInViewerContextSecret,            Property::eInt,     1, false, "" },
+#ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxParamPropIsInstanceSpecific, Property::eInt, 1, false, "0"},
+          { kNucleonOfxPropDescriptionIsMarkdown,            Property::eInt,     1, false, "0" },
+          { kNucleonOfxParamPropInViewerContextLayoutHint,            Property::eInt,     1, false, "0" },
+          { kNucleonOfxParamPropInViewerContextLayoutPadWidth,            Property::eInt,     1, false, "3" },
+          { kNucleonOfxParamPropInViewerContextLabel,            Property::eString,     1, false, "" },
+          { kNucleonOfxParamPropInViewerContextSecret,            Property::eInt,     1, false, "" },
 #endif
           Property::propSpecEnd
         };
@@ -323,10 +323,10 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_TUTTLE
           { kOfxParamPropChoiceLabelOption, Property::eString,  0,    false,    "" },
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
           { kOfxParamPropChoiceEnum,                    Property::eString, 0, false,    "" },
-          { kNatronOfxParamPropChoiceCascading,         Property::eInt, 1,    false,    "0"},
-          { kNatronOfxParamPropChoiceHostCanAddOptions, Property::eInt, 1,    false,    "0"},
+          { kNucleonOfxParamPropChoiceCascading,         Property::eInt, 1,    false,    "0"},
+          { kNucleonOfxParamPropChoiceHostCanAddOptions, Property::eInt, 1,    false,    "0"},
 #endif
           Property::propSpecEnd
         };
@@ -346,8 +346,8 @@ namespace OFX {
 
         static const Property::PropSpec allPage[] = {
           { kOfxParamPropPageChild,    Property::eString,    0,    false,    "" },
-#         ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxParamPropInViewerContextIsInToolbar, Property::eInt, 1, false, "0" },
+#         ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxParamPropInViewerContextIsInToolbar, Property::eInt, 1, false, "0" },
 #         endif
           Property::propSpecEnd
         };
@@ -357,10 +357,10 @@ namespace OFX {
 #         ifdef OFX_EXTENSIONS_NUKE
           { kFnOfxParamPropGroupIsTab, Property::eInt, 1, false, "0" },
 #         endif
-#         ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxGroupParamPropIsDialog, Property::eInt, 1, false, "0" },
-          { kNatronOfxParamPropInViewerContextIsInToolbar, Property::eInt, 1, false, "0" },
-          { kNatronOfxParamPropInViewerContextCanHaveShortcut, Property::eInt, 1, false, "0" },
+#         ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxGroupParamPropIsDialog, Property::eInt, 1, false, "0" },
+          { kNucleonOfxParamPropInViewerContextIsInToolbar, Property::eInt, 1, false, "0" },
+          { kNucleonOfxParamPropInViewerContextCanHaveShortcut, Property::eInt, 1, false, "0" },
 #         endif
           Property::propSpecEnd
         };
@@ -371,8 +371,8 @@ namespace OFX {
           { kOfxParamPropParametricUIColour,          Property::eDouble,  0,  false, ""  },
           { kOfxParamPropParametricInteractBackground,Property::ePointer, 1,  false, 0   },
           { kOfxParamPropParametricRange,             Property::eDouble,  2,  false, "0" },
-#        ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxParamPropParametricIsPeriodic,  Property::eInt,     1,  false, "0" },
+#        ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxParamPropParametricIsPeriodic,  Property::eInt,     1,  false, "0" },
 #        endif
 #        ifdef OFX_SUPPORTS_PARAMETRIC_V2
           { kOfxParamParametricInterpolationCustomInterpCallbackV1, Property::ePointer, 1,  false, 0  },
@@ -431,25 +431,25 @@ namespace OFX {
         }
 #       endif
 
-#       ifdef OFX_EXTENSIONS_NATRON
+#       ifdef OFX_EXTENSIONS_NUCLEON
 
         if (type == kOfxParamTypePushButton) {
           static const Property::PropSpec allPushButton[] = {
-            { kNatronOfxParamPropInViewerContextCanHaveShortcut, Property::eInt, 1, false, "0" },
+            { kNucleonOfxParamPropInViewerContextCanHaveShortcut, Property::eInt, 1, false, "0" },
             Property::propSpecEnd
           };
           _properties.addProperties(allPushButton);
         } else if (type == kOfxParamTypeBoolean) {
           static const Property::PropSpec allBoolean[] = {
-            { kNatronOfxParamPropInViewerContextIsInToolbar, Property::eInt, 1, false, "0" },
-            { kNatronOfxParamPropInViewerContextCanHaveShortcut, Property::eInt, 1, false, "0" },
-            { kNatronOfxBooleanParamPropIsToggableButton, Property::eInt, 1, false, "0" },
+            { kNucleonOfxParamPropInViewerContextIsInToolbar, Property::eInt, 1, false, "0" },
+            { kNucleonOfxParamPropInViewerContextCanHaveShortcut, Property::eInt, 1, false, "0" },
+            { kNucleonOfxBooleanParamPropIsToggableButton, Property::eInt, 1, false, "0" },
             Property::propSpecEnd
           };
           _properties.addProperties(allBoolean);
         }
 
-#       endif // OFX_EXTENSIONS_NATRON
+#       endif // OFX_EXTENSIONS_NUCLEON
       }
 
       /// add standard properties to a params that can take an interact
@@ -566,10 +566,10 @@ namespace OFX {
             
             _properties.addProperties(allDouble1D);
           }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
           if (dim == 3) {
             static const Property::PropSpec matrixType[] = {
-              { kNatronOfxParamPropDoubleTypeMatrix3x3,  Property::eInt, 1, false, "0" },
+              { kNucleonOfxParamPropDoubleTypeMatrix3x3,  Property::eInt, 1, false, "0" },
               Property::propSpecEnd
             };
             _properties.addProperties(matrixType);
@@ -588,10 +588,10 @@ namespace OFX {
             Property::propSpecEnd
           };  
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
           if (dim == 2) {
             static const Property::PropSpec rectangleType[] = {
-              { kNatronOfxParamPropTypeRectangle,  Property::eInt, 1, false, "0" },
+              { kNucleonOfxParamPropTypeRectangle,  Property::eInt, 1, false, "0" },
               Property::propSpecEnd
             };
             _properties.addProperties(rectangleType);
@@ -699,10 +699,10 @@ namespace OFX {
         _properties.addNotifyHook(kOfxParamPropDisplayMax, this);
         _properties.addNotifyHook(kOfxParamPropEvaluateOnChange, this);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         if (paramSet && paramSet->isInViewportParam(descriptor.getName())) {
-          _properties.addNotifyHook(kNatronOfxParamPropInViewerContextLabel, this);
-          _properties.addNotifyHook(kNatronOfxParamPropInViewerContextSecret, this);
+          _properties.addNotifyHook(kNucleonOfxParamPropInViewerContextLabel, this);
+          _properties.addNotifyHook(kNucleonOfxParamPropInViewerContextSecret, this);
         }
 #endif
       }
@@ -747,7 +747,7 @@ namespace OFX {
       {
       }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       /// callback which should set secret state in the viewport as appropriate
       void Instance::setInViewportSecret()
       {
@@ -823,11 +823,11 @@ namespace OFX {
         else if (name == kOfxParamPropEvaluateOnChange) {
           setEvaluateOnChange();
         }
-#ifdef OFX_EXTENSIONS_NATRON
-        else if (name == kNatronOfxParamPropInViewerContextLabel) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+        else if (name == kNucleonOfxParamPropInViewerContextLabel) {
           setInViewportLabel();
         }
-        else if (name == kNatronOfxParamPropInViewerContextSecret) {
+        else if (name == kNucleonOfxParamPropInViewerContextSecret) {
           setInViewportSecret();
         }
 #endif
@@ -1989,7 +1989,7 @@ namespace OFX {
         return _paramList;
       }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       // get the list of parameters (name) in the order they should appear in the host viewport
       bool SetInstance::isInViewportParam(const std::string& /*paramName*/) const
       {
