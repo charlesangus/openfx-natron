@@ -274,7 +274,7 @@ namespace MyHost {
   }
 
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   // Format -
   // The format of the clip or image (in pixel coordinates)
   OfxRectI MyClipInstance::getFormat() const

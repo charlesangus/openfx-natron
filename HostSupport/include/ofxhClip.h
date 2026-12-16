@@ -77,7 +77,7 @@ namespace OFX {
         /// name of the clip
         const std::string &getLongLabel() const;
 
-#     ifdef OFX_EXTENSIONS_NATRON
+#     ifdef OFX_EXTENSIONS_NUCLEON
         /// doc of the clip
         const std::string &getHint() const;
 
@@ -111,7 +111,7 @@ namespace OFX {
         bool canTransform() const;
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // can a distortion function be attached to images on this clip
         bool canDistort() const;
 #endif
@@ -156,7 +156,7 @@ namespace OFX {
       public:
         ClipInstance(ImageEffect::Instance* effectInstance, ClipDescriptor& desc);
 
-#     ifdef OFX_EXTENSIONS_NATRON
+#     ifdef OFX_EXTENSIONS_NUCLEON
         // callback which should set secret state as appropriate
         virtual void setSecret();
         
@@ -264,7 +264,7 @@ namespace OFX {
         //  kOfxImageUnPreMultiplied - the image is unpremultiplied
         virtual const std::string &getPremult() const = 0;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // Format -
         // The format of the clip or image (in pixel coordinates)
         virtual OfxRectI getFormat() const = 0;

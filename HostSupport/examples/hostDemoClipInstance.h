@@ -110,7 +110,7 @@ namespace MyHost {
     ///  - kOfxImageFieldUpper - the clip material is fielded, with image rows line 1,3,5.... occuring first in a frame
     virtual const std::string &getFieldOrder() const;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     // Format -
     // The format of the clip or image (in pixel coordinates)
     virtual OfxRectI getFormat() const;

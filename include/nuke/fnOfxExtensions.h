@@ -165,7 +165,7 @@ The plugin must have flagged kFnOfxImageEffectPropMultiPlanar as true, if so tgh
     * kFnOfxImagePlaneStereoDisparityLeft
     * kFnOfxImagePlaneStereoDisparityRight
     * kFnOfxImagePlaneColour
-    * And any custom plane defined in Natron extensions in ofxNatron.h
+    * And any custom plane defined in Nucleon extensions in ofxNucleon.h
 
  - If empty, this can be assumed that the plane kFnOfxImagePlaneColour should be rendered at least.
  */
@@ -183,7 +183,7 @@ The plugin must have flagged kFnOfxImageEffectPropMultiPlanar as true, if so tgh
  * kFnOfxImagePlaneStereoDisparityLeft
  * kFnOfxImagePlaneStereoDisparityRight
  * kFnOfxImagePlaneColour
- * And any custom plane defined in Natron extensions in ofxNatron.h
+ * And any custom plane defined in Nucleon extensions in ofxNucleon.h
 
  - If empty, this can be assumed that the plane kFnOfxImagePlaneColour should be rendered at least.
 
