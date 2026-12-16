@@ -32,7 +32,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define OFX_INTERACT_H
 
 #include "ofxOld.h" // old plugins may rely on deprecated properties being present
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 #include "ofxPixels.h" // for OfxRGBAColourD
 #endif
 
@@ -122,7 +122,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                          , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                          , const OfxRGBAColourD* colourPicker
 #endif
         );
@@ -163,7 +163,7 @@ namespace OFX {
         // hooks to live kOfxInteractPropPixelScale in the property set
         virtual void getPixelScale(double& xScale, double& yScale) const = 0;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         // hooks to live kOfxInteractPropScreenPixelRatio in the property set
         virtual double getScreenPixelRatio() const = 0;
 #endif
@@ -210,7 +210,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                      , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                      , const OfxRGBAColourD* colourPicker
 #endif
                                      );
@@ -229,7 +229,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           const OfxRGBAColourD* colourPicker,
 #endif
                                           const OfxPointD &penPos,
@@ -250,7 +250,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                       int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                       const OfxRGBAColourD* colourPicker,
 #endif
                                       const OfxPointD &penPos,
@@ -271,7 +271,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                         int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                         const OfxRGBAColourD* colourPicker,
 #endif
                                         const OfxPointD &penPos,
@@ -291,7 +291,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                         int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                         const OfxRGBAColourD* colourPicker,
 #endif
                                         int     key,
@@ -310,7 +310,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                       int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                       const OfxRGBAColourD* colourPicker,
 #endif
                                       int     key,
@@ -329,7 +329,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           int view,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           const OfxRGBAColourD* colourPicker,
 #endif
                                           int     key,
@@ -346,7 +346,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           , const OfxRGBAColourD* colourPicker
 #endif
                                           );
@@ -362,7 +362,7 @@ namespace OFX {
 #ifdef OFX_EXTENSIONS_NUKE
                                           , int view
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
                                           , const OfxRGBAColourD* colourPicker
 #endif
                                           );

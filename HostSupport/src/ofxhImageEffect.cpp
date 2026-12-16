@@ -44,8 +44,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifdef OFX_EXTENSIONS_NUKE
 #include "nuke/fnOfxExtensions.h"
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 // ofx host
@@ -135,27 +135,27 @@ namespace OFX {
         { kOfxImageEffectPropHelpFile,          Property::eString,     1, false, "" },
         { kOfxImageEffectPropHelpContextID,     Property::eInt,        1, false, "0" },
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-        { kNatronOfxImageEffectPluginUsesMultipleThread, Property::eInt, 1, true, "0" },
-        { kNatronOfxImageEffectPropChannelSelector, Property::eString, 1, true, kOfxImageComponentRGBA },
-        { kNatronOfxImageEffectPropHostMasking, Property::eInt, 1, true, "0" },
-        { kNatronOfxImageEffectPropHostMixing, Property::eInt, 1, true, "0" },
-        { kNatronOfxImageEffectPropDeprecated, Property::eInt, 1, true, "0" },
-        { kNatronOfxImageEffectPropProjectId, Property::eString, 1, true, "" },
-        { kNatronOfxImageEffectPropGroupId, Property::eString, 1, true, "" },
-        { kNatronOfxImageEffectPropInstanceId, Property::eString, 1, true, "" },
-        { kNatronOfxPropDescriptionIsMarkdown, Property::eInt,     1, false, "0" },
-        { kNatronOfxImageEffectSelectionRectangle, Property::eDouble,     4, true, "" },
-        { kNatronOfxImageEffectPropDefaultCursors, Property::eString,     0, true, "" },
-        { kNatronOfxImageEffectPropInViewerContextParamsOrder, Property::eString,     0, false, "" },
-        { kNatronOfxImageEffectPropInViewerContextDefaultShortcuts, Property::eString, 0, true, "" },
-        { kNatronOfxImageEffectPropInViewerContextShortcutSymbol, Property::eInt, 0, true, "" },
-        { kNatronOfxImageEffectPropInViewerContextShortcutHasControlModifier, Property::eInt, 0, true, "" },
-        { kNatronOfxImageEffectPropInViewerContextShortcutHasShiftModifier, Property::eInt, 0, true, "" },
-        { kNatronOfxImageEffectPropInViewerContextShortcutHasAltModifier, Property::eInt, 0, true, "" },
-        { kNatronOfxImageEffectPropInViewerContextShortcutHasMetaModifier, Property::eInt, 0, true, "" },
-        { kNatronOfxImageEffectPropInViewerContextShortcutHasKeypadModifier, Property::eInt, 0, true, "" },
-        { kNatronOfxPropNativeOverlays, Property::eString, 0, false, ""},
+#ifdef OFX_EXTENSIONS_NUCLEON
+        { kNucleonOfxImageEffectPluginUsesMultipleThread, Property::eInt, 1, true, "0" },
+        { kNucleonOfxImageEffectPropChannelSelector, Property::eString, 1, true, kOfxImageComponentRGBA },
+        { kNucleonOfxImageEffectPropHostMasking, Property::eInt, 1, true, "0" },
+        { kNucleonOfxImageEffectPropHostMixing, Property::eInt, 1, true, "0" },
+        { kNucleonOfxImageEffectPropDeprecated, Property::eInt, 1, true, "0" },
+        { kNucleonOfxImageEffectPropProjectId, Property::eString, 1, true, "" },
+        { kNucleonOfxImageEffectPropGroupId, Property::eString, 1, true, "" },
+        { kNucleonOfxImageEffectPropInstanceId, Property::eString, 1, true, "" },
+        { kNucleonOfxPropDescriptionIsMarkdown, Property::eInt,     1, false, "0" },
+        { kNucleonOfxImageEffectSelectionRectangle, Property::eDouble,     4, true, "" },
+        { kNucleonOfxImageEffectPropDefaultCursors, Property::eString,     0, true, "" },
+        { kNucleonOfxImageEffectPropInViewerContextParamsOrder, Property::eString,     0, false, "" },
+        { kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts, Property::eString, 0, true, "" },
+        { kNucleonOfxImageEffectPropInViewerContextShortcutSymbol, Property::eInt, 0, true, "" },
+        { kNucleonOfxImageEffectPropInViewerContextShortcutHasControlModifier, Property::eInt, 0, true, "" },
+        { kNucleonOfxImageEffectPropInViewerContextShortcutHasShiftModifier, Property::eInt, 0, true, "" },
+        { kNucleonOfxImageEffectPropInViewerContextShortcutHasAltModifier, Property::eInt, 0, true, "" },
+        { kNucleonOfxImageEffectPropInViewerContextShortcutHasMetaModifier, Property::eInt, 0, true, "" },
+        { kNucleonOfxImageEffectPropInViewerContextShortcutHasKeypadModifier, Property::eInt, 0, true, "" },
+        { kNucleonOfxPropNativeOverlays, Property::eString, 0, false, ""},
         { kOfxImageEffectPropCanDistort, Property::eInt, 1, true, "0" },
         { kOfxImageEffectPropRenderAllPlanes, Property::eInt, 1, true, "0"},
 #endif
@@ -251,10 +251,10 @@ namespace OFX {
         return _properties.getStringProperty(kOfxImageEffectPluginRenderThreadSafety);
       }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       bool Base::getUsesMultiThreading() const
       {
-        return _properties.getIntProperty(kNatronOfxImageEffectPluginUsesMultipleThread) != 0;
+        return _properties.getIntProperty(kNucleonOfxImageEffectPluginUsesMultipleThread) != 0;
       }
 #endif
       
@@ -362,12 +362,12 @@ namespace OFX {
         
       bool Base::isHostMaskingEnabled() const
       {
-        return _properties.getIntProperty(kNatronOfxImageEffectPropHostMasking) != 0;
+        return _properties.getIntProperty(kNucleonOfxImageEffectPropHostMasking) != 0;
       }
         
       bool Base::isHostMixingEnabled() const
       {
-        return _properties.getIntProperty(kNatronOfxImageEffectPropHostMixing) != 0;
+        return _properties.getIntProperty(kNucleonOfxImageEffectPropHostMixing) != 0;
       }
         
       Base::OfxPassThroughLevelEnum Base::getPassThroughForNonRenderedPlanes() const
@@ -400,7 +400,7 @@ namespace OFX {
       }
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       bool Base::canDistort() const
       {
         return _properties.getIntProperty(kOfxImageEffectPropCanDistort) != 0;
@@ -409,12 +409,12 @@ namespace OFX {
       /// does this effect handle transform effects
       bool Base::isDeprecated() const
       {
-        return _properties.getIntProperty(kNatronOfxImageEffectPropDeprecated) != 0;
+        return _properties.getIntProperty(kNucleonOfxImageEffectPropDeprecated) != 0;
       }
 
       bool Base::isPluginDescriptionInMarkdown() const
       {
-        return _properties.getIntProperty(kNatronOfxPropDescriptionIsMarkdown) != 0;
+        return _properties.getIntProperty(kNucleonOfxPropDescriptionIsMarkdown) != 0;
       }
 
       void Base::getPluginDefaultShortcuts(std::list<PluginShortcut>* shortcuts) const
@@ -422,13 +422,13 @@ namespace OFX {
         if (!shortcuts) {
           return;
         }
-        const int nIds = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextDefaultShortcuts);
-        const int nSyms = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextShortcutSymbol);
-        const int nCtrl = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextShortcutHasControlModifier);
-        const int nShift = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextShortcutHasShiftModifier);
-        const int nAlt = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextShortcutHasAltModifier);
-        const int nMeta = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextShortcutHasMetaModifier);
-        const int nKeypad = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextShortcutHasKeypadModifier);
+        const int nIds = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts);
+        const int nSyms = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextShortcutSymbol);
+        const int nCtrl = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextShortcutHasControlModifier);
+        const int nShift = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextShortcutHasShiftModifier);
+        const int nAlt = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextShortcutHasAltModifier);
+        const int nMeta = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextShortcutHasMetaModifier);
+        const int nKeypad = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextShortcutHasKeypadModifier);
 
         // Invalid properties
         if (nIds != nSyms || nIds != nCtrl || nIds != nShift || nIds != nAlt || nIds != nMeta || nIds != nKeypad) {
@@ -437,13 +437,13 @@ namespace OFX {
 
         for (int i = 0; i < nIds; ++i) {
           PluginShortcut p;
-          p.shortcutID = _properties.getStringProperty(kNatronOfxImageEffectPropInViewerContextDefaultShortcuts, i);
-          p.symbol = _properties.getIntProperty(kNatronOfxImageEffectPropInViewerContextShortcutSymbol, i);
-          p.hasCtrlModifier = _properties.getIntProperty(kNatronOfxImageEffectPropInViewerContextShortcutHasControlModifier, i);
-          p.hasShiftModifier = _properties.getIntProperty(kNatronOfxImageEffectPropInViewerContextShortcutHasShiftModifier, i);
-          p.hasAltModifier = _properties.getIntProperty(kNatronOfxImageEffectPropInViewerContextShortcutHasAltModifier, i);
-          p.hasMetaModifier = _properties.getIntProperty(kNatronOfxImageEffectPropInViewerContextShortcutHasMetaModifier, i);
-          p.hasKeypadModifier = _properties.getIntProperty(kNatronOfxImageEffectPropInViewerContextShortcutHasKeypadModifier, i);
+          p.shortcutID = _properties.getStringProperty(kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts, i);
+          p.symbol = _properties.getIntProperty(kNucleonOfxImageEffectPropInViewerContextShortcutSymbol, i);
+          p.hasCtrlModifier = _properties.getIntProperty(kNucleonOfxImageEffectPropInViewerContextShortcutHasControlModifier, i);
+          p.hasShiftModifier = _properties.getIntProperty(kNucleonOfxImageEffectPropInViewerContextShortcutHasShiftModifier, i);
+          p.hasAltModifier = _properties.getIntProperty(kNucleonOfxImageEffectPropInViewerContextShortcutHasAltModifier, i);
+          p.hasMetaModifier = _properties.getIntProperty(kNucleonOfxImageEffectPropInViewerContextShortcutHasMetaModifier, i);
+          p.hasKeypadModifier = _properties.getIntProperty(kNucleonOfxImageEffectPropInViewerContextShortcutHasKeypadModifier, i);
           shortcuts->push_back(p);
         }
 
@@ -455,9 +455,9 @@ namespace OFX {
         if (!parameterNames) {
           return;
         }
-        const int nItems = _properties.getDimension(kNatronOfxImageEffectPropInViewerContextParamsOrder);
+        const int nItems = _properties.getDimension(kNucleonOfxImageEffectPropInViewerContextParamsOrder);
         for (int i = 0; i < nItems; ++i) {
-          std::string paramName = _properties.getStringProperty(kNatronOfxImageEffectPropInViewerContextParamsOrder, i);
+          std::string paramName = _properties.getStringProperty(kNucleonOfxImageEffectPropInViewerContextParamsOrder, i);
           parameterNames->push_back(paramName);
         }
       }
@@ -468,9 +468,9 @@ namespace OFX {
         if (!cursors) {
           return;
         }
-        const int nItems = _properties.getDimension(kNatronOfxImageEffectPropDefaultCursors);
+        const int nItems = _properties.getDimension(kNucleonOfxImageEffectPropDefaultCursors);
         for (int i = 0; i < nItems; ++i) {
-          std::string cursor = _properties.getStringProperty(kNatronOfxImageEffectPropDefaultCursors, i);
+          std::string cursor = _properties.getStringProperty(kNucleonOfxImageEffectPropDefaultCursors, i);
           cursors->push_back(cursor);
         }
       }
@@ -478,13 +478,13 @@ namespace OFX {
       // Update the selection rectangle property
       void Base::setSelectionRectangleState(double x1, double y1, double x2, double y2)
       {
-        _properties.setDoubleProperty(kNatronOfxImageEffectSelectionRectangle, x1, 0);
-        _properties.setDoubleProperty(kNatronOfxImageEffectSelectionRectangle, y1, 1);
-        _properties.setDoubleProperty(kNatronOfxImageEffectSelectionRectangle, x2, 2);
-        _properties.setDoubleProperty(kNatronOfxImageEffectSelectionRectangle, y2, 3);
+        _properties.setDoubleProperty(kNucleonOfxImageEffectSelectionRectangle, x1, 0);
+        _properties.setDoubleProperty(kNucleonOfxImageEffectSelectionRectangle, y1, 1);
+        _properties.setDoubleProperty(kNucleonOfxImageEffectSelectionRectangle, x2, 2);
+        _properties.setDoubleProperty(kNucleonOfxImageEffectSelectionRectangle, y2, 3);
       }
 
-#endif // OFX_EXTENSIONS_NATRON
+#endif // OFX_EXTENSIONS_NUCLEON
       ////////////////////////////////////////////////////////////////////////////////
       // descriptor
 
@@ -581,11 +581,11 @@ namespace OFX {
 #     ifdef OFX_EXTENSIONS_VEGAS
         { kOfxImageEffectPropVegasContext,      Property::eString,     1, true, "" },
 #     endif
-#     ifdef OFX_EXTENSIONS_NATRON
-        { kNatronOfxExtraCreatedPlanes,         Property::eString,    0, true, ""},
+#     ifdef OFX_EXTENSIONS_NUCLEON
+        { kNucleonOfxExtraCreatedPlanes,         Property::eString,    0, true, ""},
         { kOfxImageEffectPropOCIOConfig,        Property::eString,    1, true, ""},
-        { NatronOfxImageEffectPropOCIOWorkingColourspace, Property::eString, 1, true, ""},
-        { NatronOfxImageEffectPropOCIOFileColourspaces, Property::eString, 4, true, ""},
+        { NucleonOfxImageEffectPropOCIOWorkingColourspace, Property::eString, 1, true, ""},
+        { NucleonOfxImageEffectPropOCIOFileColourspaces, Property::eString, 4, true, ""},
 #     endif
         Property::propSpecEnd
       };
@@ -738,11 +738,11 @@ namespace OFX {
 
       // do nothing
       int Instance::getDimension(const std::string &name) const OFX_EXCEPTION_SPEC {
-#ifdef OFX_EXTENSIONS_NATRON
-        if (name==kOfxImageEffectPropOCIOConfig || name==NatronOfxImageEffectPropOCIOWorkingColourspace) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+        if (name==kOfxImageEffectPropOCIOConfig || name==NucleonOfxImageEffectPropOCIOWorkingColourspace) {
           return 1;
         }
-        if (name==NatronOfxImageEffectPropOCIOFileColourspaces) {
+        if (name==NucleonOfxImageEffectPropOCIOFileColourspaces) {
           return (int)getOCIOFileColourspaces().size();
         }
 #endif
@@ -834,23 +834,23 @@ namespace OFX {
 
       const std::string &Instance::getStringProperty(const std::string &name, int n) const OFX_EXCEPTION_SPEC
       {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         if (name==kOfxImageEffectPropOCIOConfig) {
           if (n != 0) throw Property::Exception(kOfxStatErrBadIndex);
           return getOCIOConfigSource();
         }
-        if (name==NatronOfxImageEffectPropOCIOWorkingColourspace) {
+        if (name==NucleonOfxImageEffectPropOCIOWorkingColourspace) {
           if (n != 0) throw Property::Exception(kOfxStatErrBadIndex);
           return getOCIOWorkingColourspace();
         }
-        if (name==NatronOfxImageEffectPropOCIOFileColourspaces) {
+        if (name==NucleonOfxImageEffectPropOCIOFileColourspaces) {
           const std::vector<std::string>& spaces = getOCIOFileColourspaces();
           if (n < 0 || n >= (int)spaces.size()) throw Property::Exception(kOfxStatErrBadIndex);
           return spaces[n];
         }
 #endif
 #ifdef OFX_EXTENSIONS_NUKE
-        if (name==kNatronOfxExtraCreatedPlanes) {
+        if (name==kNucleonOfxExtraCreatedPlanes) {
           const std::vector<std::string>& userPlanes = getUserCreatedPlanes();
           if (n >= 0 && n < (int)userPlanes.size()) {
             return userPlanes[n];
@@ -865,16 +865,16 @@ namespace OFX {
       void Instance::getStringPropertyN(const std::string &name, const char** values, int count) const OFX_EXCEPTION_SPEC
       {
         if (count <= 0) throw Property::Exception(kOfxStatErrValue);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         if (name==kOfxImageEffectPropOCIOConfig) {
           values[0] = getOCIOConfigSource().c_str();
           return;
         }
-        if (name==NatronOfxImageEffectPropOCIOWorkingColourspace) {
+        if (name==NucleonOfxImageEffectPropOCIOWorkingColourspace) {
           values[0] = getOCIOWorkingColourspace().c_str();
           return;
         }
-        if (name==NatronOfxImageEffectPropOCIOFileColourspaces) {
+        if (name==NucleonOfxImageEffectPropOCIOFileColourspaces) {
           const std::vector<std::string>& spaces = getOCIOFileColourspaces();
           int minCount = (int)spaces.size() < count ? (int)spaces.size() : count;
           for (int i = 0; i < minCount; ++i) {
@@ -882,7 +882,7 @@ namespace OFX {
           }
           return;
         }
-        if (name==kNatronOfxExtraCreatedPlanes) {
+        if (name==kNucleonOfxExtraCreatedPlanes) {
           const std::vector<std::string>& componentsPresents = getUserCreatedPlanes();
           int minCount = (int)componentsPresents.size() < count ? (int)componentsPresents.size() : count;
           for (int i = 0; i < minCount; ++i) {
@@ -894,7 +894,7 @@ namespace OFX {
         throw Property::Exception(kOfxStatErrValue);
       }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       const std::vector<std::string>& Instance::getUserCreatedPlanes() const
       {
         static const std::vector<std::string> emptyVec;
@@ -1263,14 +1263,14 @@ namespace OFX {
 #   ifdef OFX_SUPPORTS_OPENGLRENDER
       // attach/detach OpenGL context
       OfxStatus Instance::contextAttachedAction(
-#                                              ifdef OFX_EXTENSIONS_NATRON
+#                                              ifdef OFX_EXTENSIONS_NUCLEON
                                                 void* &contextData
 #                                              endif
                                                 )
       {
         static const Property::PropSpec outStuff[] = {
-#ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, NULL },
+#ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, NULL },
 #endif
           Property::propSpecEnd
         };
@@ -1282,13 +1282,13 @@ namespace OFX {
 #       endif
         OfxStatus st = mainEntry(kOfxActionOpenGLContextAttached,this->getHandle(), 0, &outArgs);
         if(st == kOfxStatOK || st == kOfxStatReplyDefault) {
-#        ifdef OFX_EXTENSIONS_NATRON
-          contextData = outArgs.getPointerProperty(kNatronOfxImageEffectPropOpenGLContextData);
+#        ifdef OFX_EXTENSIONS_NUCLEON
+          contextData = outArgs.getPointerProperty(kNucleonOfxImageEffectPropOpenGLContextData);
 #        endif
         }
 #       ifdef OFX_DEBUG_ACTIONS
         std::cout << "OFX: "<<(void*)this<<"->"<<kOfxActionOpenGLContextAttached<<"()->"<<StatStr(st);
-#        ifdef OFX_EXTENSIONS_NATRON
+#        ifdef OFX_EXTENSIONS_NUCLEON
         if(st == kOfxStatOK) {
           std::cout << ": (" << contextData << ")";
         }
@@ -1299,27 +1299,27 @@ namespace OFX {
       }
 
       OfxStatus Instance::contextDetachedAction(
-#                                              ifdef OFX_EXTENSIONS_NATRON
+#                                              ifdef OFX_EXTENSIONS_NUCLEON
                                                 void* contextData
 #                                              endif
                                                 )
       {
         static const Property::PropSpec inStuff[] = {
-#ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, NULL },
+#ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, NULL },
 #endif
           Property::propSpecEnd
         };
 
         Property::Set inArgs(inStuff);
 
-#ifdef OFX_EXTENSIONS_NATRON
-        inArgs.setPointerProperty(kNatronOfxImageEffectPropOpenGLContextData, contextData);
+#ifdef OFX_EXTENSIONS_NUCLEON
+        inArgs.setPointerProperty(kNucleonOfxImageEffectPropOpenGLContextData, contextData);
 #endif
 
 #       ifdef OFX_DEBUG_ACTIONS
         std::cout << "OFX: "<<(void*)this<<"->"<<kOfxActionOpenGLContextDetached<<"(";
-#       ifdef OFX_EXTENSIONS_NATRON
+#       ifdef OFX_EXTENSIONS_NUCLEON
         std:: cout << contextData;
 #       endif
         std::cout << ")" <<std::endl;
@@ -1341,7 +1341,7 @@ namespace OFX {
                                             bool     interactiveRender,
 #                                         ifdef OFX_SUPPORTS_OPENGLRENDER
                                             bool     openGLRender,
-#                                          ifdef OFX_EXTENSIONS_NATRON
+#                                          ifdef OFX_EXTENSIONS_NUCLEON
                                             void*    contextData,
 #                                          endif
 #                                         endif
@@ -1366,8 +1366,8 @@ namespace OFX {
           { kOfxImageEffectPropInteractiveRenderStatus, Property::eInt, 1, true, "0" },
 #       ifdef OFX_SUPPORTS_OPENGLRENDER
           { kOfxImageEffectPropOpenGLEnabled, Property::eInt, 1, true, "0" }, // OFX 1.3
-#        ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, NULL },
+#        ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, NULL },
 #        endif
 #       endif
           { kOfxImageEffectPropRenderQualityDraft, Property::eInt, 1, true, "0" }, // OFX 1.4
@@ -1398,8 +1398,8 @@ namespace OFX {
         inArgs.setIntProperty(kOfxImageEffectPropInteractiveRenderStatus,interactiveRender);
 #     ifdef OFX_SUPPORTS_OPENGLRENDER
         inArgs.setIntProperty(kOfxImageEffectPropOpenGLEnabled,openGLRender);
-#      ifdef OFX_EXTENSIONS_NATRON
-        inArgs.setPointerProperty(kNatronOfxImageEffectPropOpenGLContextData, contextData);
+#      ifdef OFX_EXTENSIONS_NUCLEON
+        inArgs.setPointerProperty(kNucleonOfxImageEffectPropOpenGLContextData, contextData);
 #      endif
 #     endif
         inArgs.setIntProperty(kOfxImageEffectPropRenderQualityDraft,draftRender);
@@ -1435,7 +1435,7 @@ namespace OFX {
                                        bool     interactiveRender,
 #                                    ifdef OFX_SUPPORTS_OPENGLRENDER
                                        bool     openGLRender,
-#                                     ifdef OFX_EXTENSIONS_NATRON
+#                                     ifdef OFX_EXTENSIONS_NUCLEON
                                        void*    contextData,
 #                                     endif
 #                                    endif
@@ -1466,8 +1466,8 @@ namespace OFX {
           { kOfxImageEffectPropInteractiveRenderStatus, Property::eInt, 1, true, "0" },
 #       ifdef OFX_SUPPORTS_OPENGLRENDER
           { kOfxImageEffectPropOpenGLEnabled, Property::eInt, 1, true, "0" }, // OFX 1.3
-#        ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, "0" },
+#        ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, "0" },
 #        endif
 #       endif
           { kOfxImageEffectPropRenderQualityDraft, Property::eInt, 1, true, "0" }, // OFX 1.4
@@ -1498,8 +1498,8 @@ namespace OFX {
         inArgs.setIntProperty(kOfxImageEffectPropInteractiveRenderStatus,interactiveRender);
 #     ifdef OFX_SUPPORTS_OPENGLRENDER
         inArgs.setIntProperty(kOfxImageEffectPropOpenGLEnabled,openGLRender);
-#      ifdef OFX_EXTENSIONS_NATRON
-        inArgs.setPointerProperty(kNatronOfxImageEffectPropOpenGLContextData, contextData);
+#      ifdef OFX_EXTENSIONS_NUCLEON
+        inArgs.setPointerProperty(kNucleonOfxImageEffectPropOpenGLContextData, contextData);
 #      endif
 #     endif
         inArgs.setIntProperty(kOfxImageEffectPropRenderQualityDraft,draftRender);
@@ -1558,7 +1558,7 @@ namespace OFX {
                                           bool     interactiveRender,
 #                                       ifdef OFX_SUPPORTS_OPENGLRENDER
                                           bool     openGLRender,
-#                                        ifdef OFX_EXTENSIONS_NATRON
+#                                        ifdef OFX_EXTENSIONS_NUCLEON
                                           void*    contextData,
 #                                        endif
 #                                       endif
@@ -1583,8 +1583,8 @@ namespace OFX {
           { kOfxImageEffectPropInteractiveRenderStatus, Property::eInt, 1, true, "0" },
 #       ifdef OFX_SUPPORTS_OPENGLRENDER
           { kOfxImageEffectPropOpenGLEnabled, Property::eInt, 1, true, "0" }, // OFX 1.3
-#        ifdef OFX_EXTENSIONS_NATRON
-          { kNatronOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, "0" },
+#        ifdef OFX_EXTENSIONS_NUCLEON
+          { kNucleonOfxImageEffectPropOpenGLContextData , Property::ePointer, 1, false, "0" },
 #        endif
 #       endif
           { kOfxImageEffectPropRenderQualityDraft, Property::eInt, 1, true, "0" }, // OFX 1.4
@@ -1611,8 +1611,8 @@ namespace OFX {
         inArgs.setIntProperty(kOfxImageEffectPropInteractiveRenderStatus,interactiveRender);
 #     ifdef OFX_SUPPORTS_OPENGLRENDER
         inArgs.setIntProperty(kOfxImageEffectPropOpenGLEnabled,openGLRender);
-#      ifdef OFX_EXTENSIONS_NATRON
-        inArgs.setPointerProperty(kNatronOfxImageEffectPropOpenGLContextData, contextData);
+#      ifdef OFX_EXTENSIONS_NUCLEON
+        inArgs.setPointerProperty(kNucleonOfxImageEffectPropOpenGLContextData, contextData);
 #      endif
 #     endif
         inArgs.setIntProperty(kOfxImageEffectPropRenderQualityDraft,draftRender);
@@ -1701,7 +1701,7 @@ namespace OFX {
       }
 #endif // OFX_EXTENSIONS_NUKE
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       OfxStatus Instance::getInverseDistortionAction(OfxTime time,
                                               const std::string& field,
                                               OfxPointD renderScale,
@@ -1772,7 +1772,7 @@ namespace OFX {
 
         return st;
       }
-#endif // OFX_EXTENSIONS_NATRON
+#endif // OFX_EXTENSIONS_NUCLEON
 
       /// calculate the default rod for this effect instance
       OfxRectD Instance::calcDefaultRegionOfDefinition(OfxTime  time,
@@ -1833,8 +1833,8 @@ namespace OFX {
           }
         }
         else if(_context == kOfxImageEffectContextGeneral
-#ifdef OFX_EXTENSIONS_NATRON
-            || _context == kNatronOfxImageEffectContextTracker
+#ifdef OFX_EXTENSIONS_NUCLEON
+            || _context == kNucleonOfxImageEffectContextTracker
 #endif
                 ) {
           // general context is the union of all the non optional clips
@@ -2593,8 +2593,8 @@ namespace OFX {
           return true;
         if(str == kOfxImageComponentRGB)
           return true;
-#      ifdef OFX_EXTENSIONS_NATRON
-        if(str == kNatronOfxImageComponentXY)
+#      ifdef OFX_EXTENSIONS_NUCLEON
+        if(str == kNucleonOfxImageComponentXY)
           return true;
 #      endif
         if(str == kOfxImageComponentAlpha)
@@ -2743,7 +2743,7 @@ namespace OFX {
             { kOfxImageClipPropFieldOrder,           Property::eString,  1, false,  "" },
             { kOfxImageClipPropContinuousSamples,    Property::eInt,     1, false,  "0" },
             { kOfxImageEffectFrameVarying,           Property::eInt,     1, false,  "0" },
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             { kOfxImageClipPropFormat,             Property::eInt,     4, false,   "0"},
 #endif
             Property::propSpecEnd
@@ -2764,7 +2764,7 @@ namespace OFX {
         /// now add the clip gubbins to the out args
         double projectPAR = getProjectPixelAspectRatio();
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         double projectExtent[2];
         double projectOffset[2];
         getProjectOffset(projectOffset[0], projectOffset[1]);
@@ -2798,7 +2798,7 @@ namespace OFX {
               // We have several inputs with different aspect ratio, which should be forbidden by the host.
               throw Property::Exception(kOfxStatErrValue);
             }
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
             if (!outputFormatSet && !it2->second->isOptional()) {
               outputFormat = it2->second->getFormat();
               outputFormatSet = true;
@@ -2860,7 +2860,7 @@ namespace OFX {
         }
           
         outArgs.setDoubleProperty(kOfxImageEffectPropFrameRate, outputFrameRate);
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         outArgs.setIntPropertyN(kOfxImageClipPropFormat, (const int*)&outputFormat.x1, 4);
 #endif
 
@@ -3213,12 +3213,12 @@ namespace OFX {
         return none;          
       }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       bool Instance::isInViewportParam(const std::string& paramName) const
       {
-        int nDim = getProps().getDimension(kNatronOfxImageEffectPropInViewerContextParamsOrder);
+        int nDim = getProps().getDimension(kNucleonOfxImageEffectPropInViewerContextParamsOrder);
         for (int i = 0; nDim; ++i) {
-          const std::string& p = getProps().getStringProperty(kNatronOfxImageEffectPropInViewerContextParamsOrder, i);
+          const std::string& p = getProps().getStringProperty(kNucleonOfxImageEffectPropInViewerContextParamsOrder, i);
           if (paramName == p) {
             return true;
           }
@@ -4788,16 +4788,16 @@ namespace OFX {
         { kFnOfxImageEffectPropMultiPlanar,   Property::eInt, 1, false, "0" },
         { kFnOfxImageEffectCanTransform,      Property::eInt, 1, true, "0" },
 #     endif
-#     ifdef OFX_EXTENSIONS_NATRON
-        { kNatronOfxHostIsNatron, Property::eInt, 1, true, "0" },
-        { kNatronOfxParamHostPropSupportsDynamicChoices, Property::eInt, 1, true, "0" },
-        { kNatronOfxParamPropChoiceCascading, Property::eInt, 1, true, "0" },
-        { kNatronOfxImageEffectPropChannelSelector, Property::eString, 1, true, kOfxImageComponentNone },
-        { kNatronOfxImageEffectPropHostMasking, Property::eInt, 1, true, "0" },
-        { kNatronOfxImageEffectPropHostMixing, Property::eInt, 1, true, "0" },
-        { kNatronOfxPropDescriptionIsMarkdown, Property::eInt, 1, true, "0" },
-        { kNatronOfxImageEffectPropDefaultCursors, Property::eString, 0, true, "" },
-        { kNatronOfxPropNativeOverlays, Property::eString, 0, true, ""},
+#     ifdef OFX_EXTENSIONS_NUCLEON
+        { kNucleonOfxHostIsNucleon, Property::eInt, 1, true, "0" },
+        { kNucleonOfxParamHostPropSupportsDynamicChoices, Property::eInt, 1, true, "0" },
+        { kNucleonOfxParamPropChoiceCascading, Property::eInt, 1, true, "0" },
+        { kNucleonOfxImageEffectPropChannelSelector, Property::eString, 1, true, kOfxImageComponentNone },
+        { kNucleonOfxImageEffectPropHostMasking, Property::eInt, 1, true, "0" },
+        { kNucleonOfxImageEffectPropHostMixing, Property::eInt, 1, true, "0" },
+        { kNucleonOfxPropDescriptionIsMarkdown, Property::eInt, 1, true, "0" },
+        { kNucleonOfxImageEffectPropDefaultCursors, Property::eString, 0, true, "" },
+        { kNucleonOfxPropNativeOverlays, Property::eString, 0, true, ""},
         { kOfxImageEffectPropCanDistort, Property::eInt, 1, false, "0" },
 #    endif
         Property::propSpecEnd

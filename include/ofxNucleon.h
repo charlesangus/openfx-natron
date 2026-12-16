@@ -1,23 +1,23 @@
-#ifndef _ofxNatron_h_
-#define _ofxNatron_h_
+#ifndef _ofxNucleon_h_
+#define _ofxNucleon_h_
 
-/** @brief The kOfxPropName property of the Natron Host */
-#define kNatronOfxHostName          "fr.inria.Natron"
+/** @brief The kOfxPropName property of the Nucleon Host */
+#define kNucleonOfxHostName          "io.github.opennucleon.Nucleon"
 
 /** @brief int x 1 property used on the image effect host descriptor. 
- It indicates whether the host is Natron as another mean than just the host name.
+ It indicates whether the host is Nucleon as another mean than just the host name.
  This was added because it may be required to activate certain plug-ins by changing the host-name 
  (since some plug-ins don't allow to be loaded on any host)
- but to keep some other functionnalities specific to the Natron extensions working.
+ but to keep some other functionnalities specific to the Nucleon extensions working.
  
 Valid values:
- - 0: Indicates that the host is not Natron
- - 1: Indicates that the host is Natron and can support all extensions provided by this header
+ - 0: Indicates that the host is not Nucleon
+ - 1: Indicates that the host is Nucleon and can support all extensions provided by this header
  
  Default value:
  - 0
  */
-#define kNatronOfxHostIsNatron "NatronOfxHostIsNatron"
+#define kNucleonOfxHostIsNucleon "NucleonOfxHostIsNucleon"
 
 /** @brief int x 1 property used on the image effect host descriptor.
  It indicates whether the host supports dynamic choice param entries changes or not.
@@ -36,7 +36,7 @@ Valid values:
  Default value:
  - 0
  */
-#define kNatronOfxParamHostPropSupportsDynamicChoices "NatronOfxParamHostPropSupportsDynamicChoices"
+#define kNucleonOfxParamHostPropSupportsDynamicChoices "NucleonOfxParamHostPropSupportsDynamicChoices"
 
 /** @brief The name of a string parameter that maps to a sublabel in the GUI,
     e.g. the name of the file in a Reader node, or the name of the operation
@@ -53,13 +53,13 @@ Valid values:
     - kOfxParamPropEvaluateOnChange=0.
     You should set its default value during the kOfxImageEffectActionDescribeInContext action.
  */
-#define kNatronOfxParamStringSublabelName "NatronOfxParamStringSublabelName"
+#define kNucleonOfxParamStringSublabelName "NucleonOfxParamStringSublabelName"
 
 
 /*
   ----------------------------------------------- -----------------------------------------------------------------
  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
- Natron multi-plane definitions and extensions brought to Nuke multi-plane extensions defined in fnOfxExtensions.h:
+ Nucleon multi-plane definitions and extensions brought to Nuke multi-plane extensions defined in fnOfxExtensions.h:
  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
  ----------------------------------------------- -----------------------------------------------------------------
  
@@ -71,7 +71,7 @@ Valid values:
  - Components: The "type" of data (i.e: the number of channels) contained by a Layer. This may be equal to any of the default
  components defined by OpenFX (e.g: kOfxImageComponentRGBA) but also to the one added by fnOfxExtensions.h (namely 
  kFnOfxImagePlaneForwardMotionVector or kFnOfxImagePlaneBackwardMotionVector) and finally to the custom planes extension
- defined by Natron.
+ defined by Nucleon.
  
  ----------------------------------------------- -----------------------------------------------------------------
 
@@ -84,7 +84,7 @@ The Foundry multi-plane suite:
  
  - The color layer (kFnOfxImagePlaneColour) can have the default OpenFX types.
  
- - The only plug-ins to support The Foundry multi-plane suite are the Furnace ones (among potentially others) and the only (known) hosts to support it are Natron and Nuke.
+ - The only plug-ins to support The Foundry multi-plane suite are the Furnace ones (among potentially others) and the only (known) hosts to support it are Nucleon and Nuke.
  
  - In The Foundry multi-plane suite, the plug-in specify that it wants to operate on a motion vector plane or disparity plane by setting kFnOfxImageComponentMotionVectors or kFnOfxImageComponentStereoDisparity on the clip components during the getClipPreferences action. They do not support other planes.
 
@@ -92,7 +92,7 @@ The Foundry multi-plane suite:
  
  - If the clip components are set to kFnOfxImageComponentMotionVectors or kFnOfxImageComponentStereoDisparity it is expected that the following render actions are called on both paired planes (the plug-in will attempt to fetch both from the render action).
  
-Natron modifications:
+Nucleon modifications:
 ---------------------
  
  - Some file formats (OpenEXR, TIFF) allow multiple arbitrary image layers (= planes) to be embedded in a single file.
@@ -115,25 +115,25 @@ Natron modifications:
  
  Internally instead of passing this string and parsing it, we encode the layer as such:
  
- kNatronOfxImageComponentsPlaneName + planeName +
- <optional> kNatronOfxImageComponentsPlaneLabel + planeLabel +
- <optional> kNatronOfxImageComponentsPlaneChannelsLabel + channelsLabel +
- kNatronOfxImageComponentsPlaneChannel + channel1Name +
- kNatronOfxImageComponentsPlaneChannel + channel2Name +
- kNatronOfxImageComponentsPlaneChannel + channel3Name
+ kNucleonOfxImageComponentsPlaneName + planeName +
+ <optional> kNucleonOfxImageComponentsPlaneLabel + planeLabel +
+ <optional> kNucleonOfxImageComponentsPlaneChannelsLabel + channelsLabel +
+ kNucleonOfxImageComponentsPlaneChannel + channel1Name +
+ kNucleonOfxImageComponentsPlaneChannel + channel2Name +
+ kNucleonOfxImageComponentsPlaneChannel + channel3Name
 
  Examples:
 
- kNatronOfxImageComponentsPlaneName + "fr.unique.id.position" + kNatronOfxImageComponentsPlaneLabel + "Position" + kNatronOfxImageComponentsPlaneChannel + "X" + kNatronOfxImageComponentsPlaneChannel + "Y" + kNatronOfxImageComponentsPlaneChannel + "Z"
+ kNucleonOfxImageComponentsPlaneName + "fr.unique.id.position" + kNucleonOfxImageComponentsPlaneLabel + "Position" + kNucleonOfxImageComponentsPlaneChannel + "X" + kNucleonOfxImageComponentsPlaneChannel + "Y" + kNucleonOfxImageComponentsPlaneChannel + "Z"
 
 
- kNatronOfxImageComponentsPlaneName + "DisparityLeft" + kNatronOfxImageComponentsPlaneChannelsLabel + "Disparity" + kNatronOfxImageComponentsPlaneChannel + "X" + kNatronOfxImageComponentsPlaneChannel + "Y"
+ kNucleonOfxImageComponentsPlaneName + "DisparityLeft" + kNucleonOfxImageComponentsPlaneChannelsLabel + "Disparity" + kNucleonOfxImageComponentsPlaneChannel + "X" + kNucleonOfxImageComponentsPlaneChannel + "Y"
 
  
 
 
 
- Natron custom layers can be passed wherever layers are used (clipGetImage,render action) or components are used: getClipComponents. They may not be used
+ Nucleon custom layers can be passed wherever layers are used (clipGetImage,render action) or components are used: getClipComponents. They may not be used
  in getClipPreferences.
  
  - Multi-plane effects (kFnOfxImageEffectPropMultiPlanar=1) request their layers via the getClipComponents action
@@ -143,8 +143,8 @@ Natron modifications:
  - Multi-plane effects (kFnOfxImageEffectPropMultiPlanar=1) are expected to support arbitrary component types and should not rely on the components set during getClipPreferences except for the kFnOfxImagePlaneColour layer.
 
  - OpenFX didn't allow to pass 2-channel image natively through a clip, even for plug-ins that are not multi-plane.
- The color layer (kFnOfxImagePlaneColour) can now have the default OpenFX types of components as well as kNatronOfxImageComponentXY to specify 2-channel images.
- kNatronOfxImageComponentXY may be specified wherever default OpenFX components types are used. 
+ The color layer (kFnOfxImagePlaneColour) can now have the default OpenFX types of components as well as kNucleonOfxImageComponentXY to specify 2-channel images.
+ kNucleonOfxImageComponentXY may be specified wherever default OpenFX components types are used. 
  
 
  
@@ -162,36 +162,36 @@ Notes:
 /** @brief string property to indicate the presence of custom components on a clip in or out.
   The string should be formed as such:
 
-  kNatronOfxImageComponentsPlaneName + 
+  kNucleonOfxImageComponentsPlaneName + 
   planeName +
-  <optional> kNatronOfxImageComponentsPlaneLabel + planeLabel +
-  <optional> kNatronOfxImageComponentsPlaneChannelsLabel + channelsLabel +
-  kNatronOfxImageComponentsPlaneChannel + channel1Name +
-  kNatronOfxImageComponentsPlaneChannel + channel2Name +
-  kNatronOfxImageComponentsPlaneChannel + channel3Name
+  <optional> kNucleonOfxImageComponentsPlaneLabel + planeLabel +
+  <optional> kNucleonOfxImageComponentsPlaneChannelsLabel + channelsLabel +
+  kNucleonOfxImageComponentsPlaneChannel + channel1Name +
+  kNucleonOfxImageComponentsPlaneChannel + channel2Name +
+  kNucleonOfxImageComponentsPlaneChannel + channel3Name
  
   Examples:
   
-  kNatronOfxImageComponentsPlaneName + "fr.unique.id.position" + kNatronOfxImageComponentsPlaneLabel + "Position" + kNatronOfxImageComponentsPlaneChannel + "X" + kNatronOfxImageComponentsPlaneChannel + "Y" + kNatronOfxImageComponentsPlaneChannel + "Z"
+  kNucleonOfxImageComponentsPlaneName + "fr.unique.id.position" + kNucleonOfxImageComponentsPlaneLabel + "Position" + kNucleonOfxImageComponentsPlaneChannel + "X" + kNucleonOfxImageComponentsPlaneChannel + "Y" + kNucleonOfxImageComponentsPlaneChannel + "Z"
     
-  kNatronOfxImageComponentsPlaneName + "DisparityLeft" + kNatronOfxImageComponentsPlaneChannelsLabel + "Disparity" + kNatronOfxImageComponentsPlaneChannel + "X" + kNatronOfxImageComponentsPlaneChannel + "Y"
+  kNucleonOfxImageComponentsPlaneName + "DisparityLeft" + kNucleonOfxImageComponentsPlaneChannelsLabel + "Disparity" + kNucleonOfxImageComponentsPlaneChannel + "X" + kNucleonOfxImageComponentsPlaneChannel + "Y"
  
   This indicates to the host in which plane should the given components appear and how many pixel channels it contains.
   It can be used at any place where kOfxImageComponentAlpha, kOfxImageComponentRGB, kOfxImageComponentRGBA, kOfxImageComponentNone (etc...) is
   given.
  */
-#define kNatronOfxImageComponentsPlaneName  "NatronOfxImageComponentsPlaneName_"
+#define kNucleonOfxImageComponentsPlaneName  "NucleonOfxImageComponentsPlaneName_"
 
-#define kNatronOfxImageComponentsPlaneLabel  "_PlaneLabel_"
+#define kNucleonOfxImageComponentsPlaneLabel  "_PlaneLabel_"
 
-#define kNatronOfxImageComponentsPlaneChannelsLabel  "_ChannelsLabel_"
+#define kNucleonOfxImageComponentsPlaneChannelsLabel  "_ChannelsLabel_"
 
-#define kNatronOfxImageComponentsPlaneChannel   "_Channel_"
+#define kNucleonOfxImageComponentsPlaneChannel   "_Channel_"
 
 
 /** @brief String to label images with 2 components. If the plug-in supports this then the host can attempt to send to the plug-in
  planes with 2 components.*/
-#define kNatronOfxImageComponentXY "NatronOfxImageComponentXY"
+#define kNucleonOfxImageComponentXY "NucleonOfxImageComponentXY"
 
 /** @brief Whether the menu should be hierarchical/cascading, and each option contains a slash-separated path to the item.
 
@@ -203,10 +203,10 @@ Notes:
 This is a property on parameters of type ::kOfxParamTypeChoice, and tells the choice whether menu should be hierarchical/cascading, and each option contains a slash-separated path to the item.
 
 */
-#define kNatronOfxParamPropChoiceCascading "NatronOfxParamPropChoiceCascading"
+#define kNucleonOfxParamPropChoiceCascading "NucleonOfxParamPropChoiceCascading"
 
 /** @brief
- DEPRECATED: No longer used as of Natron 3
+ DEPRECATED: No longer used as of Nucleon 3
  int x1 property on a choice parameter descriptor (read/write) and choice parameter instance (read-only) to indicate whether
  the host can add a new choice on its own (probably via a GUI specific to this parameter).
  The plugin may then retrieve the option enum whenever a choice value is out of its initial range.
@@ -219,13 +219,13 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  Default value:
  - 0
  */
-#define kNatronOfxParamPropChoiceHostCanAddOptions "NatronOfxParamPropChoiceHostCanAddOptions"
+#define kNucleonOfxParamPropChoiceHostCanAddOptions "NucleonOfxParamPropChoiceHostCanAddOptions"
 
 /** @brief 
- DEPRECATED: No longer used as of Natron 3
+ DEPRECATED: No longer used as of Nucleon 3
  The standard parameter for setting output channels of a plugin (used by Shuffle)
  */
-#define kNatronOfxParamOutputChannels "outputChannels"
+#define kNucleonOfxParamOutputChannels "outputChannels"
 
 /** @brief String xN property, similar to kFnOfxImageEffectPropComponentsPresent, except that this indicates for an effect
  a set of extraneous planes that were created by the user though some sort of interface which should be made available
@@ -235,7 +235,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  Valid values - A list of one or multiple planes as described in the multi-plane definition 
  Default value - None
  */
-#define kNatronOfxExtraCreatedPlanes "NatronOfxExtraCreatedPlanes"
+#define kNucleonOfxExtraCreatedPlanes "NucleonOfxExtraCreatedPlanes"
 
 /** @brief Name of the project's working colourspace in the colour config given by kOfxImageEffectPropOCIOConfig.
 
@@ -245,7 +245,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
 
  The value is re-read from the project on every get, so it follows project changes without the instance being recreated.
  */
-#define NatronOfxImageEffectPropOCIOWorkingColourspace "NatronOfxImageEffectPropOCIOWorkingColourspace"
+#define NucleonOfxImageEffectPropOCIOWorkingColourspace "NucleonOfxImageEffectPropOCIOWorkingColourspace"
 
 /** @brief Names of the project's default file colourspaces in the colour config given by kOfxImageEffectPropOCIOConfig.
 
@@ -256,7 +256,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
 
  The values are re-read from the project on every get, so they follow project changes without the instance being recreated.
  */
-#define NatronOfxImageEffectPropOCIOFileColourspaces "NatronOfxImageEffectPropOCIOFileColourspaces"
+#define NucleonOfxImageEffectPropOCIOFileColourspaces "NucleonOfxImageEffectPropOCIOFileColourspaces"
 
 /** @brief Indicates if the host may add a channel selector, and which components should be selected by default.
 
@@ -274,7 +274,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  
  The default for an image effect descriptor is kOfxImageComponentRGBA.
  */
-#define kNatronOfxImageEffectPropChannelSelector "NatronOfxImageEffectPropChannelSelector"
+#define kNucleonOfxImageEffectPropChannelSelector "NucleonOfxImageEffectPropChannelSelector"
 
 
 /** @brief Indicates if the host may add a mask that will be handled automatically.
@@ -287,7 +287,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  When set to 1, the plug-in should be able to call clipGetHandle on the clip created by the host.
  */
 
-#define kNatronOfxImageEffectPropHostMasking "kNatronOfxImageEffectPropHostMasking"
+#define kNucleonOfxImageEffectPropHostMasking "kNucleonOfxImageEffectPropHostMasking"
 
 /** @brief Indicates if the host may add a "Mix" double parameter that will dissolve
   between the source image at 0 and the full effect at 1.
@@ -297,11 +297,11 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  - Valid Values - 0 or 1
  - Default value: 0
 */
-#define kNatronOfxImageEffectPropHostMixing "kNatronOfxImageEffectPropHostMixing"
+#define kNucleonOfxImageEffectPropHostMixing "kNucleonOfxImageEffectPropHostMixing"
 
 
 /** @brief Generic parameter name for a channel selector. If the plugin doesn't define these, and
-    kNatronOfxImageEffectPropChannelSelector is not set by the plugin, the host may add its own channel selector.
+    kNucleonOfxImageEffectPropChannelSelector is not set by the plugin, the host may add its own channel selector.
 
     A plugin that declares this exact quad (all four parameters, by name) has it adopted by the
     host: the four parameters are made hidden and non-persistent and forced to true, and the host
@@ -313,28 +313,28 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
     its behaviour. In this host, the openfx-misc KeyMix, DenoiseSharpen and ClipTest plugins are
     such exceptions and keep ownership of their own quad.
  **/
-#define kNatronOfxParamProcessR      "NatronOfxParamProcessR"
-#define kNatronOfxParamProcessRLabel "R"
-#define kNatronOfxParamProcessRHint  "Process red channel."
-#define kNatronOfxParamProcessG      "NatronOfxParamProcessG"
-#define kNatronOfxParamProcessGLabel "G"
-#define kNatronOfxParamProcessGHint  "Process green channel."
-#define kNatronOfxParamProcessB      "NatronOfxParamProcessB"
-#define kNatronOfxParamProcessBLabel "B"
-#define kNatronOfxParamProcessBHint  "Process blue channel."
-#define kNatronOfxParamProcessA      "NatronOfxParamProcessA"
-#define kNatronOfxParamProcessALabel "A"
-#define kNatronOfxParamProcessAHint  "Process alpha channel."
+#define kNucleonOfxParamProcessR      "NucleonOfxParamProcessR"
+#define kNucleonOfxParamProcessRLabel "R"
+#define kNucleonOfxParamProcessRHint  "Process red channel."
+#define kNucleonOfxParamProcessG      "NucleonOfxParamProcessG"
+#define kNucleonOfxParamProcessGLabel "G"
+#define kNucleonOfxParamProcessGHint  "Process green channel."
+#define kNucleonOfxParamProcessB      "NucleonOfxParamProcessB"
+#define kNucleonOfxParamProcessBLabel "B"
+#define kNucleonOfxParamProcessBHint  "Process blue channel."
+#define kNucleonOfxParamProcessA      "NucleonOfxParamProcessA"
+#define kNucleonOfxParamProcessALabel "A"
+#define kNucleonOfxParamProcessAHint  "Process alpha channel."
 
 /** @brief Used to define the tracker effect context. 
  In this context the effect instance will be exactly 1 track. 
  It  will define 4 buttons parameters, namely:
-- kNatronParamTrackingPrevious
-- kNatronParamTrackingNext
-- kNatronParamTrackingBackward
-- kNatronParamTrackingForward
+- kNucleonParamTrackingPrevious
+- kNucleonParamTrackingNext
+- kNucleonParamTrackingBackward
+- kNucleonParamTrackingForward
  and 1 string parameter containing the name of the track:
- - kNatronOfxParamStringSublabelName
+ - kNucleonOfxParamStringSublabelName
  
  The instance changed action on the 4 push-buttons parameters can be called on a thread different than the main-thread, allowing multiple instance changed action
  to be called on the same parameter concurrently but with a different 'time' parameter. It is up to the Host application to schedule correctly the 
@@ -346,27 +346,27 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  Such instances would probably have shared parameters, such as parameters of the tracking algorithm. On the other hand the instances have "specific" parameters
  that could not be shared among instances, e.g: the resulting position of a point tracking would be unique for each separate track instance.
  The host could propose in its user interface to display instance-specific parameters in each row of the table, but could display the shared parameter as a global
- parameter for all instances. To flag that a parameter is instance-specific, a new property on the parameter descriptor has been introduced, kNatronOfxImageEffectContextTracker. This property should be set to 1 for the kNatronOfxParamStringSublabelName parameter.
+ parameter for all instances. To flag that a parameter is instance-specific, a new property on the parameter descriptor has been introduced, kNucleonOfxImageEffectContextTracker. This property should be set to 1 for the kNucleonOfxParamStringSublabelName parameter.
  */
-#define kNatronOfxImageEffectContextTracker "NatronOfxImageEffectContextTracker"
+#define kNucleonOfxImageEffectContextTracker "NucleonOfxImageEffectContextTracker"
 
-/** @brief Button param that must be present on a plug-in in the kNatronOfxImageEffectContextTracker context. When the instance changed action
+/** @brief Button param that must be present on a plug-in in the kNucleonOfxImageEffectContextTracker context. When the instance changed action
  is called on this parameter, it should apply the analysis on the frame preceding the current frame on the timeline.*/
-#define kNatronParamTrackingPrevious "trackPrevious"
+#define kNucleonParamTrackingPrevious "trackPrevious"
 
-/** @brief Button param that must be present on a plug-in in the kNatronOfxImageEffectContextTracker context. When the instance changed action
+/** @brief Button param that must be present on a plug-in in the kNucleonOfxImageEffectContextTracker context. When the instance changed action
  is called on this parameter, it should apply the analysis on the frame following the current frame on the timeline.*/
-#define kNatronParamTrackingNext "trackNext"
+#define kNucleonParamTrackingNext "trackNext"
 
-/** @brief Button param that must be present on a plug-in in the kNatronOfxImageEffectContextTracker context. When the instance changed action
+/** @brief Button param that must be present on a plug-in in the kNucleonOfxImageEffectContextTracker context. When the instance changed action
  is called on this parameter, it should apply the analysis on all the frames from the preceding frame until the left
  bound of the timeline..*/
-#define kNatronParamTrackingBackward "trackBackward"
+#define kNucleonParamTrackingBackward "trackBackward"
 
-/** @brief Button param that must be present on a plug-in in the kNatronOfxImageEffectContextTracker context. When the instance changed action
+/** @brief Button param that must be present on a plug-in in the kNucleonOfxImageEffectContextTracker context. When the instance changed action
  is called on this parameter, it should apply the analysis on all the frames from the following frame until the right
  bound of the timeline..*/
-#define kNatronParamTrackingForward "trackForward"
+#define kNucleonParamTrackingForward "trackForward"
 
 
 /** @brief int  property to indicate whether a double 3D parameter is associated to a matrix 3x3
@@ -389,7 +389,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  In this case the properties of the host rectangle parameter are taken from the row1 parameter, except
  for the kOfxParamPropDimensionLabel, kOfxParamPropDefault
  */
-#define kNatronOfxParamPropDoubleTypeMatrix3x3 "NatronOfxParamTypeMatrix3x3"
+#define kNucleonOfxParamPropDoubleTypeMatrix3x3 "NucleonOfxParamTypeMatrix3x3"
 
 
 /** @brief int  property to indicate whether a double or int 2D parameter is associated to a rectangle [(x,y),(w,h)]
@@ -411,7 +411,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  for the kOfxParamPropMin, kOfxParamPropMax, kOfxParamPropDisplayMin, kOfxParamPropDisplayMax, kOfxParamPropDimensionLabel, 
  kOfxParamPropDefault
  */
-#define kNatronOfxParamPropTypeRectangle  "NatronOfxParamPropTypeRectangle"
+#define kNucleonOfxParamPropTypeRectangle  "NucleonOfxParamPropTypeRectangle"
 
 
 
@@ -421,10 +421,10 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  - Default - 0
  - Valid Values - 0 or 1
  When set to 1, the parameter is specific to an effect instance of the plug-in and should have a
- unique representation for each instance. See descripton of kNatronOfxImageEffectContextTracker for more details
+ unique representation for each instance. See descripton of kNucleonOfxImageEffectContextTracker for more details
  on multiple instances and difference between shared and specific parameters.
  */
-#define kNatronOfxParamPropIsInstanceSpecific "NatronOfxParamPropIsInstanceSpecific"
+#define kNucleonOfxParamPropIsInstanceSpecific "NucleonOfxParamPropIsInstanceSpecific"
 
 /** @brief bool property to indicate that an effect should be considered deprecated
  - Type - int x 1
@@ -433,34 +433,34 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  - Valid Values - 0 or 1
  When set to 1, the host may disable using this plugin in new projects.
 */
-#define kNatronOfxImageEffectPropDeprecated "NatronOfxImageEffectPropDeprecated"
+#define kNucleonOfxImageEffectPropDeprecated "NucleonOfxImageEffectPropDeprecated"
 
 /** @brief This extension is to allow the Host application to add extra formats 
   (which are a set of 3 values: width, height, pixel aspect ratio) to a choice parameter.
   If the host application finds the following 3 parameters:
-  - kNatronParamFormatChoice
-  - kNatronParamFormatSize
-  - kNatronParamFormatPar
+  - kNucleonParamFormatChoice
+  - kNucleonParamFormatSize
+  - kNucleonParamFormatPar
   The host will then control the choice parameter itself, including:
   - Refreshing the list of available formats in the choice parameter
-  - Handling the instanceChanged action calls instead of the plug-in on the parameter kNatronParamFormatChoice by setting
-  the values of kNatronParamFormatSize and kNatronParamFormatPar accordingly. The handler will not be called on the plug-in.
+  - Handling the instanceChanged action calls instead of the plug-in on the parameter kNucleonParamFormatChoice by setting
+  the values of kNucleonParamFormatSize and kNucleonParamFormatPar accordingly. The handler will not be called on the plug-in.
   
-  The plug-in should still handle the case where the instanceChanged action is called for kNatronParamFormatChoice
+  The plug-in should still handle the case where the instanceChanged action is called for kNucleonParamFormatChoice
   which would indicate that the host does not handle the parameter itself.
 
  */
 
 /** @brief Choice parameter used to choose the target format*/
-#define kNatronParamFormatChoice "NatronParamFormatChoice"
+#define kNucleonParamFormatChoice "NucleonParamFormatChoice"
 
 /** @brief Int2D parameter used to store the width,height of the format. Should be secret and evaluateOnChange=false
  The values returned are in pixel coordinates.
  */
-#define kNatronParamFormatSize "NatronParamFormatSize"
+#define kNucleonParamFormatSize "NucleonParamFormatSize"
 
 /** @brief Double parameter used to store the pixel aspect ratio of the format. Should be secret and evaluateOnChange=false*/
-#define kNatronParamFormatPar "NatronParamFormatPar"
+#define kNucleonParamFormatPar "NucleonParamFormatPar"
 
 /** @brief string property that uniquely identifies the project which holds the instance within the host
  - Type - string x 1
@@ -468,7 +468,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  - Default - ""
  - Valid Values - any
  */
-#define kNatronOfxImageEffectPropProjectId "NatronOfxImageEffectPropProjectId"
+#define kNucleonOfxImageEffectPropProjectId "NucleonOfxImageEffectPropProjectId"
 
 /** @brief string property that uniquely identifies the group (if any) containing the instance within the current project
  If the instance os within nested groups, this should be something like "Group1.Group2" with each group level separated by a dot.
@@ -477,7 +477,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  - Default - ""
  - Valid Values - any
  */
-#define kNatronOfxImageEffectPropGroupId "NatronOfxImageEffectPropGroupId"
+#define kNucleonOfxImageEffectPropGroupId "NucleonOfxImageEffectPropGroupId"
 
 /** @brief string property that uniquely identifies the instance within the group (if any) or within the current project
  - Type - string x 1
@@ -485,7 +485,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  - Default - ""
  - Valid Values - any
  */
-#define kNatronOfxImageEffectPropInstanceId "NatronOfxImageEffectPropInstanceId"
+#define kNucleonOfxImageEffectPropInstanceId "NucleonOfxImageEffectPropInstanceId"
 
 /** @brief Indicates if a plug-in can make use of multiple CPU threads within a single call of the kOfxImageEffectActionRender action, for instance
  by using the multi-thread suite.
@@ -501,12 +501,12 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  The plug-in should try to use at most the multi-thread suite and especially the multiThreadNumCPUs function to help the host application 
  schedule threads over concurrent tasks.
  */
-#define kNatronOfxImageEffectPluginUsesMultipleThread "NatronOfxImageEffectPluginUsesMultipleThread"
+#define kNucleonOfxImageEffectPluginUsesMultipleThread "NucleonOfxImageEffectPluginUsesMultipleThread"
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////// Natron in-viewer interface extension /////////////////////////////////
+//////////////////////////////////// Nucleon in-viewer interface extension /////////////////////////////////
 /*
  The need for this extension was to be able to create parameters within the viewport of the host application when the user
  would be engaged in a fullscreen task and to get better support with the viewport.
@@ -529,30 +529,30 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
     12) Deprecate kOfxParamPropUseHostOverlayHandle, instead add a property on the image effect descriptor indicating group of parameters which altogether control
  more complex overlays. A host can then provide default overlay interact handling.
 
-1) In the host viewport, parameters can be arranged by widget rows controlled by the kNatronOfxImageEffectPropInViewerContextParamsOrder property.
+1) In the host viewport, parameters can be arranged by widget rows controlled by the kNucleonOfxImageEffectPropInViewerContextParamsOrder property.
  This index indicates the order of the parameter in the rows.
- New rows are created if the parameter also have the property kNatronOfxParamPropInViewerContextLayoutHint set to kNatronOfxParamPropInViewerContextLayoutHintAddNewLine.
+ New rows are created if the parameter also have the property kNucleonOfxParamPropInViewerContextLayoutHint set to kNucleonOfxParamPropInViewerContextLayoutHintAddNewLine.
  Note that the host should try to make the parameters UI concise.
  
  Several properties are a duplicate of existing properties on the parameter descriptor, because there was a need to differentiate
  the state of the interface of the parameter on the viewer and at the same time in its standard page. 
  The Host should carefully ensure that the state of the interface of a parameter in the viewer and in the page are synchronized.
  
- 2) Boolean parameters now have a property kNatronOfxBooleanParamPropIsToggableButton that indicate whether it should be 
+ 2) Boolean parameters now have a property kNucleonOfxBooleanParamPropIsToggableButton that indicate whether it should be 
  displayed as a toggable button instead of a checkbox.
 
- 3) PushButton parameters, Boolean Parameters with property kNatronOfxBooleanParamPropIsToggableButton, and Group parameters with the property kNatronOfxParamPropInViewerContextIsInToolbar can have shortcuts. Instead of responding to specific key strokes in the overlay interact actions, the plug-in can then just inform the host about the shortcut associated to this parameter. This enables the host to represent the shortcut in some sort of shortcut editor where the user could modify the shortcut.
- The plug-in informs to the host via the property on the image effect kNatronOfxImageEffectPropInViewerContextDefaultShortcuts the default shortcuts for a parameter.
- Each shortcut, should be specified with a symbol kNatronOfxImageEffectPropInViewerContextShortcutSymbol, as well and indicate its modifiers via
- kNatronOfxImageEffectPropInViewerContextShortcutHasControlModifier, kNatronOfxImageEffectPropInViewerContextShortcutHasShiftModifier, kNatronOfxImageEffectPropInViewerContextShortcutHasAltModifier, kNatronOfxImageEffectPropInViewerContextShortcutHasMetaModifier and kNatronOfxImageEffectPropInViewerContextShortcutHasKeypadModifier.
- All these properties should have the same dimension as kNatronOfxImageEffectPropInViewerContextDefaultShortcuts.
+ 3) PushButton parameters, Boolean Parameters with property kNucleonOfxBooleanParamPropIsToggableButton, and Group parameters with the property kNucleonOfxParamPropInViewerContextIsInToolbar can have shortcuts. Instead of responding to specific key strokes in the overlay interact actions, the plug-in can then just inform the host about the shortcut associated to this parameter. This enables the host to represent the shortcut in some sort of shortcut editor where the user could modify the shortcut.
+ The plug-in informs to the host via the property on the image effect kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts the default shortcuts for a parameter.
+ Each shortcut, should be specified with a symbol kNucleonOfxImageEffectPropInViewerContextShortcutSymbol, as well and indicate its modifiers via
+ kNucleonOfxImageEffectPropInViewerContextShortcutHasControlModifier, kNucleonOfxImageEffectPropInViewerContextShortcutHasShiftModifier, kNucleonOfxImageEffectPropInViewerContextShortcutHasAltModifier, kNucleonOfxImageEffectPropInViewerContextShortcutHasMetaModifier and kNucleonOfxImageEffectPropInViewerContextShortcutHasKeypadModifier.
+ All these properties should have the same dimension as kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts.
  
  When a shortcut is triggered, the host will not call the associated keydown action but instead will call the action kOfxActionInstanceChanged.
  
  4) It is also possible to add a toolbar to the host viewport, to indicate "states" in the plug-in, e.g: "Selecting", "Drawing", "Cloning", etc...
- A toolbar is defined simply by defining a Page parameter with property kNatronOfxParamPropInViewerContextIsInToolbar set to 1.
- To add toolbuttons, add Group parameters to the page, with the property kNatronOfxParamPropInViewerContextIsInToolbar set to 1.
- To add an action to a toolbutton, add a BooleanParam to a group with the property kNatronOfxParamPropInViewerContextIsInToolbar set to 1.
+ A toolbar is defined simply by defining a Page parameter with property kNucleonOfxParamPropInViewerContextIsInToolbar set to 1.
+ To add toolbuttons, add Group parameters to the page, with the property kNucleonOfxParamPropInViewerContextIsInToolbar set to 1.
+ To add an action to a toolbutton, add a BooleanParam to a group with the property kNucleonOfxParamPropInViewerContextIsInToolbar set to 1.
  A shortcut can be set on the group parameters which are represented as toolbuttons so that the user can cycle through the actions with the keyboard.
  
  The selected toolbutton in the toolbar will have the property kOfxParamPropGroupOpen set to 1. 
@@ -562,28 +562,28 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  Similarly, the plug-in should by default ensure that one and only one toolbutton is selected and that for each toolbutton, one action is at least active.
  
  5) A menu can be popped on the viewer under the position of the cursor when requested during overlay interacts actions.
-   The menu itself is described via a secret Choice parameter with the name kNatronOfxParamRightClickMenu
- which kOfxParamPropChoiceOption are the script-name of parameters which have been defined as in-viewer parameters with the kNatronOfxParamPropInViewerContextIndex set. Only Boolean parameters and  PushButton parameters can be specified in the menu, typically to represent a checkable state or that an action can be triggered.
-    The menu must be constructed by the plug-in during the action it wants to use it, hence the host must support kNatronOfxParamHostPropSupportsDynamicChoices
+   The menu itself is described via a secret Choice parameter with the name kNucleonOfxParamRightClickMenu
+ which kOfxParamPropChoiceOption are the script-name of parameters which have been defined as in-viewer parameters with the kNucleonOfxParamPropInViewerContextIndex set. Only Boolean parameters and  PushButton parameters can be specified in the menu, typically to represent a checkable state or that an action can be triggered.
+    The menu must be constructed by the plug-in during the action it wants to use it, hence the host must support kNucleonOfxParamHostPropSupportsDynamicChoices
 
  6) The kOfxInteractPropPenPosition and kOfxInteractPropPenViewportPosition properties have been added to all overlay interacts actions as they are sometimes needed to know the position of the cursor during the draw action, for example to draw something only if the cursor is in the window.
 
- 7) Add a way to use the host native selection rectangle to define the selection of items. To advertise to the host that we are interested in the selection state of the rectangle, we declare a Int parameter with the name kNatronOfxParamSelectionRectangleState. The host notifies the plug-in of the selection state change via the kOfxActionInstanceChanged action.
+ 7) Add a way to use the host native selection rectangle to define the selection of items. To advertise to the host that we are interested in the selection state of the rectangle, we declare a Int parameter with the name kNucleonOfxParamSelectionRectangleState. The host notifies the plug-in of the selection state change via the kOfxActionInstanceChanged action.
      The value of the parameter can be 3-fold:
          0 meaning that the selection has been cleared by the user
          1 meaning that the selection is being actively edited by the user (i.e: during pen motion)
          2 meaning that the selection is finilized by the user (i.e: during pen up)
-    The property kNatronOfxImageEffectSelectionRectangle will be updated prior to calling the kOfxActionInstanceChanged action for this parameter by the host, indicating the region covered by the selection rectangle. 
+    The property kNucleonOfxImageEffectSelectionRectangle will be updated prior to calling the kOfxActionInstanceChanged action for this parameter by the host, indicating the region covered by the selection rectangle. 
 
- 8) The host application cursor can be controled by the plug-in via a secret String parameter with the name kNatronOfxParamCursorName. If this parameter is found, the host should display a cursor depending on the value of this parameter.  The value of the parameter should be the name of the cursor. Several default cursor can be made available by the host as advertised by the kNatronOfxImageEffectPropDefaultCursors property. The plug-in may also embed custom cursors as PNG files located in the Resources directory of the plug-in bundle. To specify one the image in the plug-in bundle as an icon, you may set the value of this parameter to the filename of the image without any leading path. This is up to the host to figure out the path to the plug-in bundle Resources directory.
+ 8) The host application cursor can be controled by the plug-in via a secret String parameter with the name kNucleonOfxParamCursorName. If this parameter is found, the host should display a cursor depending on the value of this parameter.  The value of the parameter should be the name of the cursor. Several default cursor can be made available by the host as advertised by the kNucleonOfxImageEffectPropDefaultCursors property. The plug-in may also embed custom cursors as PNG files located in the Resources directory of the plug-in bundle. To specify one the image in the plug-in bundle as an icon, you may set the value of this parameter to the filename of the image without any leading path. This is up to the host to figure out the path to the plug-in bundle Resources directory.
      Whenever an event is sent to overlay interacts (PenDown, PenMotion, PenUp, KeyDown, KeyUp, KeyRepeat, GainFocus, LoseFocus, the OFX Host should set the cursor to the one of the first interact which catches the event by returning kOfxStatOK to the corresponding action. If no overlay interact returns kOfxStatOK, the cursor should be set to the default cursor.
  
  9) It may be useful to show a dialog to a user to request a little information before doing a task such as an analysis.
- Instead of embedding the parameters in the settings of an image effect, the host could display a temporary dialog with the parameters requested. If the property kNatronOfxGroupParamPropIsDialog is set to 1, then whenever the property kOfxParamPropGroupOpen is set to 1, the dialog should be displayed by the host.
+ Instead of embedding the parameters in the settings of an image effect, the host could display a temporary dialog with the parameters requested. If the property kNucleonOfxGroupParamPropIsDialog is set to 1, then whenever the property kOfxParamPropGroupOpen is set to 1, the dialog should be displayed by the host.
 
- 10) If the property kNatronOfxPropDescriptionIsMarkdown is set to 1 on a parameter descriptor or on an image effect descriptor, then their corresponding description (kOfxParamPropHint for a parameter descriptor and kOfxPropPluginDescription for an image effect descriptor) may be interpreted as markdown by the host.
+ 10) If the property kNucleonOfxPropDescriptionIsMarkdown is set to 1 on a parameter descriptor or on an image effect descriptor, then their corresponding description (kOfxParamPropHint for a parameter descriptor and kOfxPropPluginDescription for an image effect descriptor) may be interpreted as markdown by the host.
 
- 11) To support undo/redo, the plug-in must define a string parameter named kNatronOfxParamUndoRedoText and a boolean parameter named kNatronOfxParamUndoRedoState. The parameters should have the following properties settings:
+ 11) To support undo/redo, the plug-in must define a string parameter named kNucleonOfxParamUndoRedoText and a boolean parameter named kNucleonOfxParamUndoRedoState. The parameters should have the following properties settings:
      - kOfxParamPropEvaluateOnChange = 0
      - kOfxParamPropPersistent = 0
      - kOfxParamPropSecret = 1
@@ -594,7 +594,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
     - The first time an action is push, the host should not call kOfxActionInstanceChanged on the plug-in since the action has already been redone
     - It is up to the plug-in to merge similar undo/redo actions (e.g: imagine each action being typing a letter, the plug-in could merge them under a single one to delimit words instead of letters whenever the user wants to undo something). The first action of such a merge should always call paramSetValue but if a merge is successful, it should not call it.
  
-  12) The new property kNatronOfxPropNativeOverlays is defined on the plug-in image effect descriptor and on the host descriptor. 
+  12) The new property kNucleonOfxPropNativeOverlays is defined on the plug-in image effect descriptor and on the host descriptor. 
  It adds a way for a plug-in to let the host handle overlay interacts.
  kOfxParamPropUseHostOverlayHandle is no longer needed with this new property.
  See property description for more infos.
@@ -608,47 +608,47 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
 
  On the host side, each string describes one type of native overlay interact. Each native overlay interact is of the following form:
 
- kNatronNativeOverlayType + '_' + "UniqueOverlayName" + '_'
+ kNucleonNativeOverlayType + '_' + "UniqueOverlayName" + '_'
 
  Followed by an undefined number of strings representing parameters. Each parameter is defined of the following form:
  
- kNatronNativeOverlayParameterHint + '_' + "RoleHint" + kNatronNativeOverlayParameterType + "ParamType"
+ kNucleonNativeOverlayParameterHint + '_' + "RoleHint" + kNucleonNativeOverlayParameterType + "ParamType"
  
  The type of a parameter is as defined in ofxParam.h such as kOfxParamTypeInteger or kOfxParamTypeDouble2D.
  Each parameter string is separated by a '_'.
  
  For example:
 
- "NatronNativeOverlayType_Point2D_kNatronNativeOverlayParameterHint_Position_NatronNativeOverlayParameterType_OfxParamTypeDouble2D"
+ "NucleonNativeOverlayType_Point2D_kNucleonNativeOverlayParameterHint_Position_NucleonNativeOverlayParameterType_OfxParamTypeDouble2D"
  
  Or
 
-"NatronNativeOverlayType_CornerPin2D_NatronNativeOverlayParameterHint_TopLeft_NatronNativeOverlayParameterType_OfxParamTypeDouble2D_NatronNativeOverlayParameterHint_TopRight_NatronNativeOverlayParameterType_OfxParamTypeDouble2D_NatronNativeOverlayParameterHint_BottomRIght_NatronNativeOverlayParameterType_OfxParamTypeDouble2D_NatronNativeOverlayParameterHint_BottomLeft_NatronNativeOverlayParameterType_OfxParamTypeDouble2D"
+"NucleonNativeOverlayType_CornerPin2D_NucleonNativeOverlayParameterHint_TopLeft_NucleonNativeOverlayParameterType_OfxParamTypeDouble2D_NucleonNativeOverlayParameterHint_TopRight_NucleonNativeOverlayParameterType_OfxParamTypeDouble2D_NucleonNativeOverlayParameterHint_BottomRIght_NucleonNativeOverlayParameterType_OfxParamTypeDouble2D_NucleonNativeOverlayParameterHint_BottomLeft_NucleonNativeOverlayParameterType_OfxParamTypeDouble2D"
 
  
  On the plug-in side, each string describes which overlay type of the host to use and a number of parameter strings.
  Each parameter string is of the form:
  
- "NatronNativeOverlayParameterName" + '_' + "parameterName"
+ "NucleonNativeOverlayParameterName" + '_' + "parameterName"
 
  
  For example:
  
- "NatronNativeOverlayType_Point2D_NatronNativeOverlayParameterName_myPositionParameter"
+ "NucleonNativeOverlayType_Point2D_NucleonNativeOverlayParameterName_myPositionParameter"
 
- "NatronNativeOverlayType_CornerPin2D_NatronNativeOverlayParameterName_topLeft_NatronNativeOverlayParameterName_topRight_NatronNativeOverlayParameterName_bottomRight_NatronNativeOverlayParameterName_bottomLeft"
+ "NucleonNativeOverlayType_CornerPin2D_NucleonNativeOverlayParameterName_topLeft_NucleonNativeOverlayParameterName_topRight_NucleonNativeOverlayParameterName_bottomRight_NucleonNativeOverlayParameterName_bottomLeft"
  
 
  **/
-#define kNatronOfxPropNativeOverlays "NatronOfxPropNativeOverlays"
+#define kNucleonOfxPropNativeOverlays "NucleonOfxPropNativeOverlays"
 
 /**
- String used to define native overlay interacts in the kNatronOfxPropNativeOverlays property
+ String used to define native overlay interacts in the kNucleonOfxPropNativeOverlays property
  **/
-#define kNatronNativeOverlayType "NatronNativeOverlayType"
-#define kNatronNativeOverlayParameterHint "NatronNativeOverlayParameterHint"
-#define kNatronNativeOverlayParameterType "NatronNativeOverlayParameterType"
-#define kNatronNativeOverlayParameterName "NatronNativeOverlayParameterName"
+#define kNucleonNativeOverlayType "NucleonNativeOverlayType"
+#define kNucleonNativeOverlayParameterHint "NucleonNativeOverlayParameterHint"
+#define kNucleonNativeOverlayParameterType "NucleonNativeOverlayParameterType"
+#define kNucleonNativeOverlayParameterName "NucleonNativeOverlayParameterName"
 
 /**
  int property that tells if a hint or description is written in markdown instead of plain text.
@@ -661,7 +661,7 @@ This is a property on parameters of type ::kOfxParamTypeChoice, and tells the ch
  If the value is 1, the hint is written in markdown
  If the value is 0, the hint is written in plain-text
  */
-#define kNatronOfxPropDescriptionIsMarkdown "NatronOfxPropDescriptionIsMarkdown"
+#define kNucleonOfxPropDescriptionIsMarkdown "NucleonOfxPropDescriptionIsMarkdown"
 
 /**
  int property that tells if a group parameter can be displayed as a dialog by the host when its kOfxParamPropGroupOpen
@@ -674,82 +674,82 @@ property is set to 1.
  If the value is 1, this parameter cannot have an interface in the viewport.
  If the value is 0, this corresponds to the index on the viewport at which the host should place the parameter.
  */
-#define kNatronOfxGroupParamPropIsDialog "NatronOfxGroupParamPropIsDialog"
+#define kNucleonOfxGroupParamPropIsDialog "NucleonOfxGroupParamPropIsDialog"
 
 /**
  The name of the string parameter that should be used to implement host undo/redo. See 11) of the extension description.
  */
-#define kNatronOfxParamUndoRedoText "NatronOfxParamUndoRedoText"
+#define kNucleonOfxParamUndoRedoText "NucleonOfxParamUndoRedoText"
 
 /**
  The name of the boolean parameter that should be used to implement host undo/redo. See 11) of the extension description.
  */
-#define kNatronOfxParamUndoRedoState "NatronOfxParamUndoRedoState"
+#define kNucleonOfxParamUndoRedoState "NucleonOfxParamUndoRedoState"
 
 /**
  The name of the choice parameter that should be used to implement host right click menus. See 5) of the extension description.
  */
-#define kNatronOfxParamRightClickMenu "NatronOfxParamRightClickMenu"
+#define kNucleonOfxParamRightClickMenu "NucleonOfxParamRightClickMenu"
 
 
 /**
  The name of the int parameter that should be used to implement host selection rectangle. See 7) of the extension description.
  */
-#define kNatronOfxParamSelectionRectangleState "NatronOfxParamSelectionRectangleState"
+#define kNucleonOfxParamSelectionRectangleState "NucleonOfxParamSelectionRectangleState"
 
 /**
  The name of the string parameter that should be used to implement host cursors. See 8) of the extension description.
  */
-#define kNatronOfxParamCursorName "NatronOfxParamCursorName"
+#define kNucleonOfxParamCursorName "NucleonOfxParamCursorName"
 
 /**
  double property that defines the current selection rectangle drawn by the user on the host viewport.
- See 7) for the associated extension. This value is refreshed whenever calling the kOfxActionInstanceChanged action for the parameter kNatronOfxParamSelectionRectangleState to let the plug-in a change to correctly synchronized its selection.
+ See 7) for the associated extension. This value is refreshed whenever calling the kOfxActionInstanceChanged action for the parameter kNucleonOfxParamSelectionRectangleState to let the plug-in a change to correctly synchronized its selection.
 
  - Type - double x 4
  - Property Set - plugin parameter descriptor (read/write) and instance (read/write)
  - Default - (0,0,0,0)
  - Valid Values - (x1,y1,x2,y2) quadruplet such as x1 < x2 and y1 < y2
  */
-#define kNatronOfxImageEffectSelectionRectangle "NatronOfxImageEffectSelectionRectangle"
+#define kNucleonOfxImageEffectSelectionRectangle "NucleonOfxImageEffectSelectionRectangle"
 
 /** 
  string property indicating for a host, which are the default cursors provided to the plug-in and for a plug-in which are the cursor that it provides a drawing for.
  - Type - string x N
  - Property Set -  host descriptor (read only)
- - Default - kNatronOfxDefaultCursor
- - Valid Values: Any of the cursor defined below by the properties kNatronOfx*Cursor
-    For a plug-in, any cursor defined by the properties kNatronOfx*Cursor
+ - Default - kNucleonOfxDefaultCursor
+ - Valid Values: Any of the cursor defined below by the properties kNucleonOfx*Cursor
+    For a plug-in, any cursor defined by the properties kNucleonOfx*Cursor
  
- The special value of kNatronOfxDefaultCursor means that the host should keep the default cursor.
- The special value of kNatronOfxBlankCursor means that the host should not draw any cursor at all.
+ The special value of kNucleonOfxDefaultCursor means that the host should keep the default cursor.
+ The special value of kNucleonOfxBlankCursor means that the host should not draw any cursor at all.
  
  Whenever an event is sent to overlay interacts (PenDown, PenMotion, PenUp, KeyDown, KeyUp, KeyRepeat, GainFocus, LoseFocus, the OFX Host should set the cursor to the one of the first interact which catches the event by returning kOfxStatOK to the corresponding action. If no overlay interact returns kOfxStatOK, the cursor should be set to the default cursor.
 
  */
-#define kNatronOfxImageEffectPropDefaultCursors "NatronOfxImageEffectPropDefaultCursors"
+#define kNucleonOfxImageEffectPropDefaultCursors "NucleonOfxImageEffectPropDefaultCursors"
 
 // Default cursors that can be defined by a host, see http://doc.qt.io/qt-4.8/qcursor.html for an illustration to how they could look
-#define kNatronOfxDefaultCursor "NatronOfxDefaultCursor"
-#define kNatronOfxBlankCursor "kNatronOfxBlankCursor"
-#define kNatronOfxArrowCursor "NatronOfxArrowCursor"
-#define kNatronOfxUpArrowCursor "NatronOfxUpArrowCursor"
-#define kNatronOfxCrossCursor "NatronOfxCrossCursor"
-#define kNatronOfxIBeamCursor "NatronOfxIBeamCursor"
-#define kNatronOfxWaitCursor "NatronOfxWaitCursor"
-#define kNatronOfxBusyCursor "NatronOfxBusyCursor"
-#define kNatronOfxForbiddenCursor "NatronOfxForbiddenCursor"
-#define kNatronOfxPointingHandCursor "NatronOfxPointingHandCursor"
-#define kNatronOfxWhatsThisCursor "NatronOfxWhatsThisCursor"
-#define kNatronOfxSizeVerCursor "NatronOfxSizeVerCursor"
-#define kNatronOfxSizeHorCursor "NatronOfxSizeHorCursor"
-#define kNatronOfxSizeBDiagCursor "NatronOfxSizeBDiagCursor"
-#define kNatronOfxSizeFDiagCursor "NatronOfxSizeFDiagCursor"
-#define kNatronOfxSizeAllCursor "NatronOfxSizeAllCursor"
-#define kNatronOfxSplitVCursor "NatronOfxSplitVCursor"
-#define kNatronOfxSplitHCursor "NatronOfxSplitHCursor"
-#define kNatronOfxOpenHandCursor "NatronOfxOpenHandCursor"
-#define kNatronOfxClosedHandCursor "NatronOfxClosedHandCursor"
+#define kNucleonOfxDefaultCursor "NucleonOfxDefaultCursor"
+#define kNucleonOfxBlankCursor "kNucleonOfxBlankCursor"
+#define kNucleonOfxArrowCursor "NucleonOfxArrowCursor"
+#define kNucleonOfxUpArrowCursor "NucleonOfxUpArrowCursor"
+#define kNucleonOfxCrossCursor "NucleonOfxCrossCursor"
+#define kNucleonOfxIBeamCursor "NucleonOfxIBeamCursor"
+#define kNucleonOfxWaitCursor "NucleonOfxWaitCursor"
+#define kNucleonOfxBusyCursor "NucleonOfxBusyCursor"
+#define kNucleonOfxForbiddenCursor "NucleonOfxForbiddenCursor"
+#define kNucleonOfxPointingHandCursor "NucleonOfxPointingHandCursor"
+#define kNucleonOfxWhatsThisCursor "NucleonOfxWhatsThisCursor"
+#define kNucleonOfxSizeVerCursor "NucleonOfxSizeVerCursor"
+#define kNucleonOfxSizeHorCursor "NucleonOfxSizeHorCursor"
+#define kNucleonOfxSizeBDiagCursor "NucleonOfxSizeBDiagCursor"
+#define kNucleonOfxSizeFDiagCursor "NucleonOfxSizeFDiagCursor"
+#define kNucleonOfxSizeAllCursor "NucleonOfxSizeAllCursor"
+#define kNucleonOfxSplitVCursor "NucleonOfxSplitVCursor"
+#define kNucleonOfxSplitHCursor "NucleonOfxSplitHCursor"
+#define kNucleonOfxOpenHandCursor "NucleonOfxOpenHandCursor"
+#define kNucleonOfxClosedHandCursor "NucleonOfxClosedHandCursor"
 
 /**
  string property on the image effect descriptor that defines which parameters should have an interface on the host viewport
@@ -762,29 +762,29 @@ property is set to 1.
  on the viewport is defined by their order in this property, with index 0 defining the top-left parameter and last index the bottom-right
  parameter.
  */
-#define kNatronOfxImageEffectPropInViewerContextParamsOrder "NatronOfxParamPropInViewerContextParamsOrder"
+#define kNucleonOfxImageEffectPropInViewerContextParamsOrder "NucleonOfxParamPropInViewerContextParamsOrder"
 
 /**
  int property that controls the host viewer parameter layout.
  - Type - int x 1
  - Property Set - plugin parameter descriptor (read/write) and instance (read/write only)
  - Default - 0
- - Valid Values - kNatronOfxParamPropInViewerContextLayoutHintNormal, kNatronOfxParamPropInViewerContextLayoutHintNormalDivider, kNatronOfxParamPropInViewerContextLayoutHintAddNewLine
+ - Valid Values - kNucleonOfxParamPropInViewerContextLayoutHintNormal, kNucleonOfxParamPropInViewerContextLayoutHintNormalDivider, kNucleonOfxParamPropInViewerContextLayoutHintAddNewLine
 
- kNatronOfxParamPropInViewerContextLayoutHintNormal: the host will not create a new row in the viewer interface before creating the next parameter
- kNatronOfxParamPropInViewerContextLayoutHintNormalDivider: the host will not create a new row in the viewer interface before creating the next parameter and will add a vertical separator before this parameter and the next
- kNatronOfxParamPropInViewerContextLayoutHintAddNewLine: the host will create a new row after this parameter
+ kNucleonOfxParamPropInViewerContextLayoutHintNormal: the host will not create a new row in the viewer interface before creating the next parameter
+ kNucleonOfxParamPropInViewerContextLayoutHintNormalDivider: the host will not create a new row in the viewer interface before creating the next parameter and will add a vertical separator before this parameter and the next
+ kNucleonOfxParamPropInViewerContextLayoutHintAddNewLine: the host will create a new row after this parameter
  */
-#define kNatronOfxParamPropInViewerContextLayoutHint "NatronOfxParamPropInViewerContextLayoutHint"
+#define kNucleonOfxParamPropInViewerContextLayoutHint "NucleonOfxParamPropInViewerContextLayoutHint"
 
 //   lay out as normal, no need line added
-#define kNatronOfxParamPropInViewerContextLayoutHintNormal 0
+#define kNucleonOfxParamPropInViewerContextLayoutHintNormal 0
 
 //   put a divider after parameter and don't add a new line
-#define kNatronOfxParamPropInViewerContextLayoutHintNormalDivider 1
+#define kNucleonOfxParamPropInViewerContextLayoutHintNormalDivider 1
 
 //   have the next parameter start on a new line after this parameter
-#define kNatronOfxParamPropInViewerContextLayoutHintAddNewLine 2
+#define kNucleonOfxParamPropInViewerContextLayoutHintAddNewLine 2
 
 /** @brief Layout padding between this parameter and the next in the viewport
 
@@ -794,9 +794,9 @@ property is set to 1.
  - Valid Values - any positive integer value
 
  It tells the host how much space (in pixels) to leave between the current parameter and the next parameter in a viewport row
- Note that this is only relevant if kNatronOfxParamPropInViewerContextLayoutHint is set to kNatronOfxParamPropInViewerContextLayoutHintNormal
+ Note that this is only relevant if kNucleonOfxParamPropInViewerContextLayoutHint is set to kNucleonOfxParamPropInViewerContextLayoutHintNormal
  */
-#define kNatronOfxParamPropInViewerContextLayoutPadWidth "NatronOfxParamPropInViewerContextLayoutPadWidth"
+#define kNucleonOfxParamPropInViewerContextLayoutPadWidth "NucleonOfxParamPropInViewerContextLayoutPadWidth"
 
 
 /** @brief Label for the parameter in the viewer. This is distinct from the parameter label, because for layout efficiency we might want to display the label
@@ -807,7 +807,7 @@ property is set to 1.
  - Default -
  - Valid Values - any
  */
-#define kNatronOfxParamPropInViewerContextLabel "NatronOfxParamPropInViewerContextLabel"
+#define kNucleonOfxParamPropInViewerContextLabel "NucleonOfxParamPropInViewerContextLabel"
 
 /** @brief Flags whether the viewer interface of a parameter should be exposed to a user
 
@@ -818,7 +818,7 @@ property is set to 1.
 
  If secret, a parameter is not exposed to a user in the viewer interface, but should otherwise behave as a normal parameter.
  */
-#define kNatronOfxParamPropInViewerContextSecret "NatronOfxParamPropInViewerContextSecret"
+#define kNucleonOfxParamPropInViewerContextSecret "NucleonOfxParamPropInViewerContextSecret"
 
 
 /** @brief Flags whether a Boolean parameter should be represented as a toggable button instead of a checkbox.
@@ -828,7 +828,7 @@ property is set to 1.
  - Valid Values - 0 or 1
  If 0, the boolean parameter should be a checkbox. If 1, it should be a toggable button.
  */
-#define kNatronOfxBooleanParamPropIsToggableButton "NatronOfxBooleanParamPropIsToggableButton"
+#define kNucleonOfxBooleanParamPropIsToggableButton "NucleonOfxBooleanParamPropIsToggableButton"
 
 
 /** @brief Valid for Page, Group and Boolean parameters:
@@ -840,10 +840,10 @@ property is set to 1.
  - Default - 0
  - Valid Values - 0 or 1
  */
-#define kNatronOfxParamPropInViewerContextIsInToolbar "NatronOfxPageParamPropInViewerContextIsToolbar"
+#define kNucleonOfxParamPropInViewerContextIsInToolbar "NucleonOfxPageParamPropInViewerContextIsToolbar"
 
 
-/** @brief Valid for Group parameters with the property kNatronOfxParamPropInViewerContextIsInToolbar set to 1, Boolean parameters with the property kNatronOfxBooleanParamPropIsToggableButton set to 1 and PushButton parameters:
+/** @brief Valid for Group parameters with the property kNucleonOfxParamPropInViewerContextIsInToolbar set to 1, Boolean parameters with the property kNucleonOfxBooleanParamPropIsToggableButton set to 1 and PushButton parameters:
  Determines whether a parameter may be assigned a shortcut by the host or not.
  - Type - int x 1
  - Property Set - plugin parameter descriptor (read/write) and instance (read/write)
@@ -851,92 +851,92 @@ property is set to 1.
  - Valid Values - 0 or 1
   If set to 1 then the host could display this parameter in some sort of shortcut editor where the user may modify it.
  */
-#define kNatronOfxParamPropInViewerContextCanHaveShortcut "NatronOfxParamPropInViewerContextCanHaveShortcut"
+#define kNucleonOfxParamPropInViewerContextCanHaveShortcut "NucleonOfxParamPropInViewerContextCanHaveShortcut"
 
 
-/** @brief Property defining the default shortcuts for parameters that have the property kNatronOfxParamPropInViewerContextCanHaveShortcut set to 1. This property is a list
+/** @brief Property defining the default shortcuts for parameters that have the property kNucleonOfxParamPropInViewerContextCanHaveShortcut set to 1. This property is a list
  of the parameter names that have a default shortcut assigned. Parameter that do not appear here but have
- the property kNatronOfxParamPropInViewerContextCanHaveShortcut set to 1 are assumed to have no default shortcut
+ the property kNucleonOfxParamPropInViewerContextCanHaveShortcut set to 1 are assumed to have no default shortcut
  assigned, but the user could modify it via the host appropriate interface.
 
  Each parameter name should be accompanied by the following properties of the same dimension:
- - kNatronOfxParamPropInViewerContextShortcutSymbol
- - kNatronOfxParamPropInViewerContextShortcutHasControlModifier
- - kNatronOfxParamPropInViewerContextShortcutHasShiftModifier
- - kNatronOfxParamPropInViewerContextShortcutHasAltModifier
- - kNatronOfxParamPropInViewerContextShortcutHasMetaModifier
- - kNatronOfxParamPropInViewerContextShortcutHasKeypadModifier
+ - kNucleonOfxParamPropInViewerContextShortcutSymbol
+ - kNucleonOfxParamPropInViewerContextShortcutHasControlModifier
+ - kNucleonOfxParamPropInViewerContextShortcutHasShiftModifier
+ - kNucleonOfxParamPropInViewerContextShortcutHasAltModifier
+ - kNucleonOfxParamPropInViewerContextShortcutHasMetaModifier
+ - kNucleonOfxParamPropInViewerContextShortcutHasKeypadModifier
 
  - Type - string x N
  - Property Set - image effect descriptor (read/write) and instance (read/write)
  - Default -
  - Valid Values -
  */
-#define kNatronOfxImageEffectPropInViewerContextDefaultShortcuts "NatronOfxImageEffectPropInViewerContextDefaultShortcuts"
+#define kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts "NucleonOfxImageEffectPropInViewerContextDefaultShortcuts"
 
 /** @brief Property indicating the symbol of a shortcut as defined in ofxKeySyms.h for a parameter with a shortcut. This should not include any modifier (that is kOfxKey_Control_L, kOfxKey_Control_R, kOfxKey_Shift_L, kOfxKey_Shift_R, kOfxKey_Alt_L, kOfxKey_Alt_R, kOfxKey_Meta_L, kOfxKey_Meta_R).
- The shortcut is associated to kNatronOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
+ The shortcut is associated to kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
 
  - Type - int x N
  - Property Set - image effect descriptor (read/write) and instance (read/write)
  - Default - 0
  - Valid Values - Any symbol defined in ofxKeySyms.h
  */
-#define kNatronOfxImageEffectPropInViewerContextShortcutSymbol "NatronOfxImageEffectPropInViewerContextShortcutSymbol"
+#define kNucleonOfxImageEffectPropInViewerContextShortcutSymbol "NucleonOfxImageEffectPropInViewerContextShortcutSymbol"
 
 /** @brief Property indicating whether the control modifier (kOfxKey_Control_L or kOfxKey_Control_R) must be held for a parameter shortcut to trigger.
- The shortcut is associated to kNatronOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
+ The shortcut is associated to kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
 
  - Type - int x N
  - Property Set - image effect descriptor (read/write) and instance (read/write)
  - Default - 0
  - Valid Values - 0 or 1
  */
-#define kNatronOfxImageEffectPropInViewerContextShortcutHasControlModifier "NatronOfxImageEffectPropInViewerContextShortcutHasControlModifier"
+#define kNucleonOfxImageEffectPropInViewerContextShortcutHasControlModifier "NucleonOfxImageEffectPropInViewerContextShortcutHasControlModifier"
 
 
 /** @brief Property indicating whether the shit modifier (kOfxKey_Shift_L or kOfxKey_Shift_R) must be held for a parameter shortcut to trigger.
- The shortcut is associated to kNatronOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
+ The shortcut is associated to kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
 
  - Type - int x N
  - Property Set - image effect descriptor (read/write) and instance (read/write)
  - Default - 0
  - Valid Values - 0 or 1
  */
-#define kNatronOfxImageEffectPropInViewerContextShortcutHasShiftModifier "NatronOfxImageEffectPropInViewerContextShortcutHasShiftModifier"
+#define kNucleonOfxImageEffectPropInViewerContextShortcutHasShiftModifier "NucleonOfxImageEffectPropInViewerContextShortcutHasShiftModifier"
 
 
 /** @brief Property indicating whether the control modifier (kOfxKey_Alt_L orkOfxKey_Alt_R) must be held for a parameter shortcut to trigger.
- The shortcut is associated to kNatronOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
+ The shortcut is associated to kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
 
  - Type - int x N
  - Property Set - image effect descriptor (read/write) and instance (read/write)
  - Default - 0
  - Valid Values - 0 or 1
  */
-#define kNatronOfxImageEffectPropInViewerContextShortcutHasAltModifier "NatronOfxImageEffectPropInViewerContextShortcutHasAltModifier"
+#define kNucleonOfxImageEffectPropInViewerContextShortcutHasAltModifier "NucleonOfxImageEffectPropInViewerContextShortcutHasAltModifier"
 
 
 /** @brief Property indicating whether the control modifier (kOfxKey_Meta_L or kOfxKey_Meta_R) must be held for a parameter shortcut to trigger.
- The shortcut is associated to kNatronOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
+ The shortcut is associated to kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
 
  - Type - int x N
  - Property Set - image effect descriptor (read/write) and instance (read/write)
  - Default - 0
  - Valid Values - 0 or 1
  */
-#define kNatronOfxImageEffectPropInViewerContextShortcutHasMetaModifier "NatronOfxImageEffectPropInViewerContextShortcutHasMetaModifier"
+#define kNucleonOfxImageEffectPropInViewerContextShortcutHasMetaModifier "NucleonOfxImageEffectPropInViewerContextShortcutHasMetaModifier"
 
 
 /** @brief Property indicating whether the key should be pressed on the keypad for a parameter shortcut to trigger.
- The shortcut is associated to kNatronOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
+ The shortcut is associated to kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts and should thus have the same dimension.
 
  - Type - int x N
  - Property Set - image effect descriptor (read/write) and instance (read/write)
  - Default - 0
  - Valid Values - 0 or 1
  */
-#define kNatronOfxImageEffectPropInViewerContextShortcutHasKeypadModifier "NatronOfxImageEffectPropInViewerContextShortcutHasKeypadModifier"
+#define kNucleonOfxImageEffectPropInViewerContextShortcutHasKeypadModifier "NucleonOfxImageEffectPropInViewerContextShortcutHasKeypadModifier"
 
 
 /** @brief A pointer property used to hold OpenGL context-specific data, such as texture or program IDs.
@@ -966,11 +966,11 @@ says:
  to follow the OpenFX spec, and will have to be detached/attached when switching the render context.
 
  */
-#define kNatronOfxImageEffectPropOpenGLContextData "NatronOfxImageEffectPropOpenGLContextData"
+#define kNucleonOfxImageEffectPropOpenGLContextData "NucleonOfxImageEffectPropOpenGLContextData"
 
 /** @brief A int property that tells whether an interact wants colour picking information from the host.
 
- When set to 1, the picked colour is passed as an additional kNatronOfxPropPickerColour property
+ When set to 1, the picked colour is passed as an additional kNucleonOfxPropPickerColour property
  on the inArgs of every interact action, and the draw action is called every time the picked colour
  changes.
  This property must be set to 1 on the interact descriptor if the descriptor may use colour picking.
@@ -985,7 +985,7 @@ says:
  - Value values - 0 or 1
  - Default value - 0
  */
-#define kNatronOfxInteractColourPicking "NatronOfxInteractColourPicking"
+#define kNucleonOfxInteractColourPicking "NucleonOfxInteractColourPicking"
 
 /** @brief Double x4 property indicating the RGBA colour of the image visualized in the host
   viewport under the mouse. This is passed in the inargs of the draw action of parametric
@@ -995,7 +995,7 @@ says:
  - Property Set - inArgs property set of the action kOfxInteractActionDraw called on the parametric parameter 
  - Default - -1,-1,-1,-1
  */
-#define kNatronOfxPropPickerColour "NatronOfxPropPickerColour"
+#define kNucleonOfxPropPickerColour "NucleonOfxPropPickerColour"
 
 /** @brief Property to indicate the whether the curves in the parametric parametric
  are considered to be periodic or not. If periodic the first and last control point
@@ -1008,7 +1008,7 @@ says:
  - Valid Values - 1 or 0
  If 1 the curves are considered to be periodic.
  */
-#define kNatronOfxParamPropParametricIsPeriodic "OfxParamPropParametricIsPeriodic"
+#define kNucleonOfxParamPropParametricIsPeriodic "OfxParamPropParametricIsPeriodic"
 
 /** Used to indicate the format size (in pixel coordinates) of the stream that should be displayed in output of this plug-in. It is not necessarily the same as the region of definition.
 
@@ -1232,4 +1232,4 @@ typedef void (*OfxInverseDistortionDataFreeFunctionV1)(void* customData);
  */
 #define kOfxInteractPropScreenPixelRatio "OfxInteractPropScreenPixelRatio"
 
-#endif // #ifndef _ofxNatron_h_
+#endif // #ifndef _ofxNucleon_h_

@@ -48,8 +48,8 @@ England
 #ifdef OFX_EXTENSIONS_NUKE
 #include "nuke/fnOfxExtensions.h"
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 #ifdef OFX_SUPPORTS_OPENGLRENDER
 #include "ofxOpenGLRender.h"
@@ -317,8 +317,8 @@ namespace OFX {
     if(s == kOfxImageEffectContextReader) return eContextReader;
     if(s == kOfxImageEffectContextWriter) return eContextWriter;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-    if(s == kNatronOfxImageEffectContextTracker) return eContextTracker;
+#ifdef OFX_EXTENSIONS_NUCLEON
+    if(s == kNucleonOfxImageEffectContextTracker) return eContextTracker;
 #endif
     OFX::Log::error(true, "Unknown image effect context '%s'", s.c_str());
     throw std::invalid_argument(s);
@@ -345,9 +345,9 @@ namespace OFX {
       case eContextWriter:
         return kOfxImageEffectContextWriter;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       case eContextTracker:
-        return kNatronOfxImageEffectContextTracker;
+        return kNucleonOfxImageEffectContextTracker;
 #endif
       default:
         OFX::Log::error(true, "Unknown context enum '%d'", (int)context);
@@ -484,8 +484,8 @@ namespace OFX {
         return ePixelComponentStereoDisparity;
     }
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-    else if (str == kNatronOfxImageComponentXY) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+    else if (str == kNucleonOfxImageComponentXY) {
         return ePixelComponentXY;
     }
 #endif
@@ -512,9 +512,9 @@ namespace OFX {
       case ePixelComponentStereoDisparity:
         return kFnOfxImageComponentStereoDisparity;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       case ePixelComponentXY:
-        return kNatronOfxImageComponentXY;
+        return kNucleonOfxImageComponentXY;
 #endif
       case ePixelComponentCustom:
         return "OfxImageComponentCustom";
@@ -589,14 +589,14 @@ namespace OFX {
   }
 #endif
 
-#if defined(OFX_EXTENSIONS_NATRON)
-  /** @brief extract a custom Natron plane defined in the multi-plane extension from the kOfxImageEffectPropComponents property value, @see getPixelComponentsProperty() */
+#if defined(OFX_EXTENSIONS_NUCLEON)
+  /** @brief extract a custom Nucleon plane defined in the multi-plane extension from the kOfxImageEffectPropComponents property value, @see getPixelComponentsProperty() */
   bool extractCustomPlane(const std::string& comp, std::string* layerName, std::string* layerLabel, std::string* channelsLabel, std::vector<std::string>* channels)
   {
 
     // Find the plane unique identifier
-    const std::size_t foundPlaneLen = std::strlen(kNatronOfxImageComponentsPlaneName);
-    std::size_t foundPlane = comp.find(kNatronOfxImageComponentsPlaneName);
+    const std::size_t foundPlaneLen = std::strlen(kNucleonOfxImageComponentsPlaneName);
+    std::size_t foundPlane = comp.find(kNucleonOfxImageComponentsPlaneName);
     if (foundPlane == std::string::npos) {
       return false;
     }
@@ -608,8 +608,8 @@ namespace OFX {
     std::size_t planeLabelStartIdx = 0;
 
 
-    const std::size_t foundPlaneLabelLen = std::strlen(kNatronOfxImageComponentsPlaneLabel);
-    std::size_t foundPlaneLabel = comp.find(kNatronOfxImageComponentsPlaneLabel, planeNameStartIdx);
+    const std::size_t foundPlaneLabelLen = std::strlen(kNucleonOfxImageComponentsPlaneLabel);
+    std::size_t foundPlaneLabel = comp.find(kNucleonOfxImageComponentsPlaneLabel, planeNameStartIdx);
     if (foundPlaneLabel != std::string::npos) {
         planeLabelStartIdx = foundPlaneLabel + foundPlaneLabelLen;
     }
@@ -621,11 +621,11 @@ namespace OFX {
     std::size_t channelsLabelStartIdx = 0;
 
 
-    const std::size_t foundChannelsLabelLen = std::strlen(kNatronOfxImageComponentsPlaneChannelsLabel);
+    const std::size_t foundChannelsLabelLen = std::strlen(kNucleonOfxImageComponentsPlaneChannelsLabel);
 
     // If there was a plane label before, pick from there otherwise pick from the name
     std::size_t findChannelsLabelStart = planeLabelStartIdx > 0 ? planeLabelStartIdx : planeNameStartIdx;
-    std::size_t foundChannelsLabel = comp.find(kNatronOfxImageComponentsPlaneChannelsLabel, findChannelsLabelStart);
+    std::size_t foundChannelsLabel = comp.find(kNucleonOfxImageComponentsPlaneChannelsLabel, findChannelsLabelStart);
     if (foundChannelsLabel != std::string::npos) {
         channelsLabelStartIdx = foundChannelsLabel + foundChannelsLabelLen;
     }
@@ -644,8 +644,8 @@ namespace OFX {
         findChannelStart = planeNameStartIdx;
     }
 
-    const std::size_t foundChannelLen = std::strlen(kNatronOfxImageComponentsPlaneChannel);
-    std::size_t foundChannel = comp.find(kNatronOfxImageComponentsPlaneChannel, findChannelStart);
+    const std::size_t foundChannelLen = std::strlen(kNucleonOfxImageComponentsPlaneChannel);
+    std::size_t foundChannel = comp.find(kNucleonOfxImageComponentsPlaneChannel, findChannelStart);
     if (foundChannel == std::string::npos) {
       // There needs to be at least one channel.
       return false;
@@ -684,7 +684,7 @@ namespace OFX {
             return false;
         }
       findChannelStart = foundChannel + foundChannelLen;
-      std::size_t nextChannel = comp.find(kNatronOfxImageComponentsPlaneChannel, findChannelStart);
+      std::size_t nextChannel = comp.find(kNucleonOfxImageComponentsPlaneChannel, findChannelStart);
       std::string chan = comp.substr(findChannelStart, nextChannel - findChannelStart);
       channels->push_back(chan);
       foundChannel = nextChannel;
@@ -692,7 +692,7 @@ namespace OFX {
 
     return true;
   } // extractCustomPlane
-#endif // OFX_EXTENSIONS_NATRON
+#endif // OFX_EXTENSIONS_NUCLEON
 
 
   ////////////////////////////////////////////////////////////////////////////////
@@ -720,7 +720,7 @@ namespace OFX {
     _clipProps.propSetString(kOfxPropLongLabel, longLabel, false);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief set the secretness of the clip, defaults to false */
   void ClipDescriptor::setIsSecret(bool v)
   {
@@ -792,9 +792,9 @@ namespace OFX {
       _clipProps.propSetString(kOfxImageEffectPropSupportedComponents, kFnOfxImageComponentStereoDisparity, n);
       break;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     case ePixelComponentXY:
-      _clipProps.propSetString(kOfxImageEffectPropSupportedComponents, kNatronOfxImageComponentXY, n);
+      _clipProps.propSetString(kOfxImageEffectPropSupportedComponents, kNucleonOfxImageComponentXY, n);
       break;
 #endif
     case ePixelComponentCustom :
@@ -834,7 +834,7 @@ namespace OFX {
     _clipProps.propSetInt(kOfxImageClipPropIsMask, int(v));
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief say whether this clip may contain images with a distortion function attached */
   void ClipDescriptor::setCanDistort(bool v)
   {
@@ -876,7 +876,7 @@ namespace OFX {
     _cameraProps.propSetString(kOfxPropLongLabel, longLabel, false);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief set the secretness of the camera, defaults to false */
   void CameraDescriptor::setIsSecret(bool v)
   {
@@ -1039,9 +1039,9 @@ namespace OFX {
       _effectProps.propSetString(kOfxImageEffectPropSupportedContexts, kOfxImageEffectContextWriter, n);
       break;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     case eContextTracker:
-      _effectProps.propSetString(kOfxImageEffectPropSupportedContexts, kNatronOfxImageEffectContextTracker, n);
+      _effectProps.propSetString(kOfxImageEffectPropSupportedContexts, kNucleonOfxImageEffectContextTracker, n);
       break;
 #endif
     }
@@ -1257,75 +1257,75 @@ namespace OFX {
     }
   }
     
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 
   void ImageEffectDescriptor::setUsesMultiThreading(bool isMultiThreaded)
   {
-    _effectProps.propSetInt(kNatronOfxImageEffectPluginUsesMultipleThread, (int)isMultiThreaded, 0, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPluginUsesMultipleThread, (int)isMultiThreaded, 0, false);
   }
 
     /*Indicates if the host may add a mask that will be handled automatically.*/
   void ImageEffectDescriptor::setHostMaskingEnabled(bool enabled)
   {
-    _effectProps.propSetInt(kNatronOfxImageEffectPropHostMasking, (int)enabled, 0, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropHostMasking, (int)enabled, 0, false);
   }
     
     /*Indicates if the host may add a "Mix" double parameter that will dissolve
      between the source image at 0 and the full effect at 1.*/
   void ImageEffectDescriptor::setHostMixingEnabled(bool enabled)
   {
-    _effectProps.propSetInt(kNatronOfxImageEffectPropHostMixing, (int)enabled, 0, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropHostMixing, (int)enabled, 0, false);
   }
 
   /*Indicates if the plug-in description is written in markdown or plain-text otherwise */
   void ImageEffectDescriptor::setDescriptionIsMarkdown(bool markdown)
   {
-    _effectProps.propSetInt(kNatronOfxPropDescriptionIsMarkdown, (int)markdown, 0, false);
+    _effectProps.propSetInt(kNucleonOfxPropDescriptionIsMarkdown, (int)markdown, 0, false);
   }
 
   /*The current selection rectangle drawn by the user on the host viewport.
-   This property is refreshed whenever calling the kOfxActionInstanceChanged action for the parameter kNatronOfxParamSelectionRectangleState to let the plug-in a change to correctly synchronized its selection.
+   This property is refreshed whenever calling the kOfxActionInstanceChanged action for the parameter kNucleonOfxParamSelectionRectangleState to let the plug-in a change to correctly synchronized its selection.
    */
   OfxRectI ImageEffectDescriptor::getSelectionRectangle()
   {
     OfxRectI bounds = { 0, 0, 0, 0 };
-    bounds.x1 = _effectProps.propGetInt(kNatronOfxImageEffectSelectionRectangle, 0, false);
-    bounds.y1 = _effectProps.propGetInt(kNatronOfxImageEffectSelectionRectangle, 1, false);
-    bounds.x2 = _effectProps.propGetInt(kNatronOfxImageEffectSelectionRectangle, 2, false);
-    bounds.y2 = _effectProps.propGetInt(kNatronOfxImageEffectSelectionRectangle, 3, false);
+    bounds.x1 = _effectProps.propGetInt(kNucleonOfxImageEffectSelectionRectangle, 0, false);
+    bounds.y1 = _effectProps.propGetInt(kNucleonOfxImageEffectSelectionRectangle, 1, false);
+    bounds.x2 = _effectProps.propGetInt(kNucleonOfxImageEffectSelectionRectangle, 2, false);
+    bounds.y2 = _effectProps.propGetInt(kNucleonOfxImageEffectSelectionRectangle, 3, false);
 
     return bounds;
   }
 
   void ImageEffectDescriptor::addInViewportParam(const std::string& paramName)
   {
-    int n = _effectProps.propGetDimension(kNatronOfxImageEffectPropInViewerContextParamsOrder, false);
-    _effectProps.propSetString(kNatronOfxImageEffectPropInViewerContextParamsOrder, paramName, n, false);
+    int n = _effectProps.propGetDimension(kNucleonOfxImageEffectPropInViewerContextParamsOrder, false);
+    _effectProps.propSetString(kNucleonOfxImageEffectPropInViewerContextParamsOrder, paramName, n, false);
   }
 
   void ImageEffectDescriptor::setDefaultParamInViewportShortcut(const std::string& paramName, int symbolKey, ShortcutModifierEnum modifiers)
   {
-    int n = _effectProps.propGetDimension(kNatronOfxImageEffectPropInViewerContextDefaultShortcuts, false);
-    _effectProps.propSetString(kNatronOfxImageEffectPropInViewerContextDefaultShortcuts, paramName, n, false);
-    _effectProps.propSetInt(kNatronOfxImageEffectPropInViewerContextShortcutSymbol, symbolKey, n, false);
-    _effectProps.propSetInt(kNatronOfxImageEffectPropInViewerContextShortcutHasControlModifier, (int)(modifiers & eShortcutModifierCtrl), n, false);
-    _effectProps.propSetInt(kNatronOfxImageEffectPropInViewerContextShortcutHasShiftModifier, (int)(modifiers & eShortcutModifierShift), n, false);
-    _effectProps.propSetInt(kNatronOfxImageEffectPropInViewerContextShortcutHasAltModifier, (int)(modifiers & eShortcutModifierAlt), n, false);
-    _effectProps.propSetInt(kNatronOfxImageEffectPropInViewerContextShortcutHasMetaModifier, (int)(modifiers & eShortcutModifierMeta), n, false);
+    int n = _effectProps.propGetDimension(kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts, false);
+    _effectProps.propSetString(kNucleonOfxImageEffectPropInViewerContextDefaultShortcuts, paramName, n, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropInViewerContextShortcutSymbol, symbolKey, n, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropInViewerContextShortcutHasControlModifier, (int)(modifiers & eShortcutModifierCtrl), n, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropInViewerContextShortcutHasShiftModifier, (int)(modifiers & eShortcutModifierShift), n, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropInViewerContextShortcutHasAltModifier, (int)(modifiers & eShortcutModifierAlt), n, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropInViewerContextShortcutHasMetaModifier, (int)(modifiers & eShortcutModifierMeta), n, false);
   }
 
   void
   ImageEffectDescriptor::addNativeOverlayInteractForParameters(const std::string& interactType, const std::list<ParamDescriptor*>& parameters)
   {
     std::stringstream ss;
-    ss << kNatronNativeOverlayType << '_' << interactType;
+    ss << kNucleonNativeOverlayType << '_' << interactType;
     for (std::list<ParamDescriptor*>::const_iterator it = parameters.begin(); it != parameters.end(); ++it) {
-      ss << '_' << kNatronNativeOverlayParameterName << '_';
+      ss << '_' << kNucleonNativeOverlayParameterName << '_';
       ss << (*it)->getName();
       (*it)->setUseHostNativeOverlayHandle(true); // also set the OFX 1.2 property
     }
-    int n = _effectProps.propGetDimension(kNatronOfxPropNativeOverlays, false);
-    _effectProps.propSetString(kNatronOfxPropNativeOverlays, ss.str(), n, false);
+    int n = _effectProps.propGetDimension(kNucleonOfxPropNativeOverlays, false);
+    _effectProps.propSetString(kNucleonOfxPropNativeOverlays, ss.str(), n, false);
   }
 #endif
 
@@ -1550,7 +1550,7 @@ namespace OFX {
   }
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief indicate that a plugin or host can handle distortion function effects */
   void ImageEffectDescriptor::setCanDistort(bool v)
   {
@@ -1564,14 +1564,14 @@ namespace OFX {
   void ImageEffectDescriptor::setChannelSelector(PixelComponentEnum v)
   {
     if (gHostDescription.supportsChannelSelector) {
-      _effectProps.propSetString(kNatronOfxImageEffectPropChannelSelector, mapPixelComponentEnumToStr(v), false);
+      _effectProps.propSetString(kNucleonOfxImageEffectPropChannelSelector, mapPixelComponentEnumToStr(v), false);
     }
   }
 
   /** @brief indicate that this plugin is deprecated */
   void ImageEffectDescriptor::setIsDeprecated(bool v)
   {
-    _effectProps.propSetInt(kNatronOfxImageEffectPropDeprecated, (int)v, false);
+    _effectProps.propSetInt(kNucleonOfxImageEffectPropDeprecated, (int)v, false);
   }
 
   /** @brief say whether all the planes listed on the output clip in the getClipComponents action should preferably be rendered
@@ -1615,13 +1615,13 @@ namespace OFX {
       case ePixelComponentRGBA:
         _pixelComponentCount = 4;
         break;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       case ePixelComponentXY:
         _pixelComponentCount = 2;
         break;
 #endif
         case ePixelComponentCustom: {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 
         std::string planeName, planeLabel, channelsLabel;
         std::vector<std::string> channels;
@@ -1693,10 +1693,10 @@ namespace OFX {
     _renderScale.x = _renderScale.y = 1.;
     _imageProps.propGetDoubleN(kOfxImageEffectPropRenderScale, &_renderScale.x, 2, false);
 
-#if defined(OFX_EXTENSIONS_NATRON) || defined(OFX_EXTENSIONS_NUKE)
+#if defined(OFX_EXTENSIONS_NUCLEON) || defined(OFX_EXTENSIONS_NUKE)
     bool gotDistortion = false;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 
     // Check for distortion function
     _inverseDistortionFunction = (OfxInverseDistortionFunctionV1)_imageProps.propGetPointer(kOfxPropInverseDistortionFunction, false);
@@ -1845,7 +1845,7 @@ namespace OFX {
     OFX::Validation::validateClipInstanceProperties(_clipProps);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief set the label property */
   void 
     Clip::setLabel(const std::string &label)
@@ -1974,12 +1974,12 @@ namespace OFX {
         return 3;
       case ePixelComponentRGBA:
         return 4;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       case ePixelComponentXY:
         return 2;
 #endif
         case ePixelComponentCustom: {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         std::string planeName, planeLabel, channelsLabel;
         std::vector<std::string> channels;
         extractCustomPlane(str, &planeName, &planeLabel, &channelsLabel, &channels);
@@ -2395,7 +2395,7 @@ namespace OFX {
     OFX::Validation::validateCameraInstanceProperties(_cameraProps);
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief set the label property */
   void 
     Camera::setLabel(const std::string &label)
@@ -2497,7 +2497,7 @@ namespace OFX {
     const ImageEffectHostDescription &hostDescription = *getImageEffectHostDescription();
     _hostIsResolve = (hostDescription.hostName.rfind("DaVinciResolve", 0) == 0);  // Resolve gives bad image properties (RS is always 1 and field is None)
     _hostIsFusion = (hostDescription.hostName == "com.eyeonline.Fusion") || (hostDescription.hostName == "com.blackmagicdesign.Fusion"); // Fusion gives inverse RS props in inargs and on the images
-    _hostIsVegas = (hostDescription.hostName.rfind("com.sonycreativesoftware.vegas", 0) == 0); // Vegas, and probably VegasMovieStudio, always use renderScale, and do not set it in the image props, see https://github.com/NatronGitHub/openfx-misc/issues/66#issuecomment-562783481
+    _hostIsVegas = (hostDescription.hostName.rfind("com.sonycreativesoftware.vegas", 0) == 0); // Vegas, and probably VegasMovieStudio, always use renderScale, and do not set it in the image props, see https://github.com/opennucleon/openfx-misc/issues/66#issuecomment-562783481
     _ignoreBadRenderScale = _hostIsResolve || _hostIsFusion || _hostIsVegas;
   }
 
@@ -2609,7 +2609,7 @@ namespace OFX {
     return _effectProps.propGetInt(kOfxImageEffectPropSupportsTiles) != 0;
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   void
   ImageEffect::setCanDistort(bool v)
   {
@@ -2624,7 +2624,7 @@ namespace OFX {
 
   void ImageEffect::getExtraneousPlanesCreated(std::vector<std::string>* planes) const
   {
-      _effectProps.propGetStringN(kNatronOfxExtraCreatedPlanes, planes, false);
+      _effectProps.propGetStringN(kNucleonOfxExtraCreatedPlanes, planes, false);
   }
 #endif
 
@@ -2916,8 +2916,8 @@ namespace OFX {
       return true;
     if(str == kOfxImageComponentAlpha)
       return true;
-#ifdef OFX_EXTENSIONS_NATRON
-    if(str == kNatronOfxImageComponentXY)
+#ifdef OFX_EXTENSIONS_NUCLEON
+    if(str == kNucleonOfxImageComponentXY)
       return true;
 #endif
     return false;
@@ -2968,14 +2968,14 @@ namespace OFX {
     static const std::string rgba(kOfxImageComponentRGBA);
     static const std::string rgb(kOfxImageComponentRGB);
     static const std::string alpha(kOfxImageComponentAlpha);
-#ifdef OFX_EXTENSIONS_NATRON
-    static const std::string xy(kNatronOfxImageComponentXY);
+#ifdef OFX_EXTENSIONS_NUCLEON
+    static const std::string xy(kNucleonOfxImageComponentXY);
 #endif
     /// is it there
     if(isSupportedComponent(supportedComponents, s))
       return s;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     if (s == xy) {
       if (isSupportedComponent(supportedComponents, rgb)) {
         return rgb;
@@ -3263,7 +3263,7 @@ namespace OFX {
   }
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief get the distortion function */
   bool ImageEffect::getInverseDistortion(const DistortionArguments &/*args*/, Clip * &/*transformClip*/, double /*transformMatrix*/[9],
                                   OfxInverseDistortionFunctionV1* /*distortionFunction*/,
@@ -3569,9 +3569,9 @@ namespace OFX {
       outArgs_.propSetString(propName.c_str(), kFnOfxImageComponentStereoDisparity);
       break;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     case ePixelComponentXY:
-      outArgs_.propSetString(propName.c_str(), kNatronOfxImageComponentXY);
+      outArgs_.propSetString(propName.c_str(), kNucleonOfxImageComponentXY);
       break;
 #endif
     case ePixelComponentCustom :
@@ -3680,7 +3680,7 @@ namespace OFX {
     }
   }
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief Sets the output format in pixel coordinates.
    Default to first non optional input clip format
    */
@@ -3745,14 +3745,14 @@ namespace OFX {
   /** @brief OFX::Private namespace, for things private to the support library code here generally calls image effect class members */
   namespace Private {
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     static
     bool
     decodeNativeOverlayHandle(const std::string& str, ImageEffectHostDescription::NativeOverlayHandle& handle)
     {
-      static const std::string idToken(kNatronNativeOverlayType);
-      static const std::string paramHintToken(kNatronNativeOverlayParameterHint);
-      static const std::string paramTypeToken(kNatronNativeOverlayParameterHint);
+      static const std::string idToken(kNucleonNativeOverlayType);
+      static const std::string paramHintToken(kNucleonNativeOverlayParameterHint);
+      static const std::string paramTypeToken(kNucleonNativeOverlayParameterHint);
       std::size_t foundName = str.find_first_of(idToken);
       if (foundName == std::string::npos) {
         return false;
@@ -3898,16 +3898,16 @@ namespace OFX {
         gHostDescription.maxPages                   = hostProps.propGetInt(kOfxParamHostPropMaxPages);
         gHostDescription.pageRowCount               = hostProps.propGetInt(kOfxParamHostPropPageRowColumnCount, 0);
         gHostDescription.pageColumnCount            = hostProps.propGetInt(kOfxParamHostPropPageRowColumnCount, 1);
-#ifdef OFX_EXTENSIONS_NATRON
-        gHostDescription.isNatron                   = hostProps.propGetInt(kNatronOfxHostIsNatron, false) != 0;
-        gHostDescription.supportsDynamicChoices     = hostProps.propGetInt(kNatronOfxParamHostPropSupportsDynamicChoices, false) != 0;
-        gHostDescription.supportsCascadingChoices   = hostProps.propGetInt(kNatronOfxParamPropChoiceCascading, false) != 0;
-        gHostDescription.supportsChannelSelector    = hostProps.propGetString(kNatronOfxImageEffectPropChannelSelector, false) == kOfxImageComponentRGBA;
+#ifdef OFX_EXTENSIONS_NUCLEON
+        gHostDescription.isNucleon                   = hostProps.propGetInt(kNucleonOfxHostIsNucleon, false) != 0;
+        gHostDescription.supportsDynamicChoices     = hostProps.propGetInt(kNucleonOfxParamHostPropSupportsDynamicChoices, false) != 0;
+        gHostDescription.supportsCascadingChoices   = hostProps.propGetInt(kNucleonOfxParamPropChoiceCascading, false) != 0;
+        gHostDescription.supportsChannelSelector    = hostProps.propGetString(kNucleonOfxImageEffectPropChannelSelector, false) == kOfxImageComponentRGBA;
         gHostDescription.canDistort                 = hostProps.propGetInt(kOfxImageEffectPropCanDistort, false) != 0;
 
-        int nOverlayHandles = hostProps.propGetDimension(kNatronOfxPropNativeOverlays, false);
+        int nOverlayHandles = hostProps.propGetDimension(kNucleonOfxPropNativeOverlays, false);
         for (int i = 0; i < nOverlayHandles; ++i) {
-          std::string overlayHandleEncoded = hostProps.propGetString(kNatronOfxPropNativeOverlays, i, false);
+          std::string overlayHandleEncoded = hostProps.propGetString(kNucleonOfxPropNativeOverlays, i, false);
           ImageEffectHostDescription::NativeOverlayHandle h;
           if (decodeNativeOverlayHandle(overlayHandleEncoded, h)) {
             gHostDescription.nativeInteracts.push_back(h);
@@ -4164,8 +4164,8 @@ namespace OFX {
       // Don't throw an exception if the following inArgs are not present.
       // OpenGL rendering appeared in OFX 1.3
       args.openGLEnabled = inArgs.propGetInt(kOfxImageEffectPropOpenGLEnabled, false) != 0;
-#ifdef OFX_EXTENSIONS_NATRON
-      args.openGLContextData = args.openGLEnabled ? inArgs.propGetPointer(kNatronOfxImageEffectPropOpenGLContextData, false) : NULL;
+#ifdef OFX_EXTENSIONS_NUCLEON
+      args.openGLContextData = args.openGLEnabled ? inArgs.propGetPointer(kNucleonOfxImageEffectPropOpenGLContextData, false) : NULL;
 #endif
 #endif
 
@@ -4268,8 +4268,8 @@ namespace OFX {
       // Don't throw an exception if the following inArgs are not present.
       // OpenGL rendering appeared in OFX 1.3
       args.openGLEnabled = inArgs.propGetInt(kOfxImageEffectPropOpenGLEnabled, false) != 0;
-#ifdef OFX_EXTENSIONS_NATRON
-      args.openGLContextData = args.openGLEnabled ? inArgs.propGetPointer(kNatronOfxImageEffectPropOpenGLContextData, false) : NULL;
+#ifdef OFX_EXTENSIONS_NUCLEON
+      args.openGLContextData = args.openGLEnabled ? inArgs.propGetPointer(kNucleonOfxImageEffectPropOpenGLContextData, false) : NULL;
 #endif
 #endif
       args.isInteractive = inArgs.propGetInt(kOfxPropIsInteractive) != 0;
@@ -4312,8 +4312,8 @@ namespace OFX {
       // Don't throw an exception if the following inArgs are not present.
       // OpenGL rendering appeared in OFX 1.3
       args.openGLEnabled = inArgs.propGetInt(kOfxImageEffectPropOpenGLEnabled, false) != 0;
-#ifdef OFX_EXTENSIONS_NATRON
-      args.openGLContextData = args.openGLEnabled ? inArgs.propGetPointer(kNatronOfxImageEffectPropOpenGLContextData, false) : NULL;
+#ifdef OFX_EXTENSIONS_NUCLEON
+      args.openGLContextData = args.openGLEnabled ? inArgs.propGetPointer(kNucleonOfxImageEffectPropOpenGLContextData, false) : NULL;
 #endif
 #endif
       args.isInteractive = inArgs.propGetInt(kOfxPropIsInteractive) != 0;
@@ -4624,16 +4624,16 @@ namespace OFX {
       ImageEffect *effectInstance = retrieveImageEffectPointer(handle);
 
       bool createContextData = false;
-#ifdef OFX_EXTENSIONS_NATRON
-      createContextData = outArgs.propGetDimension(kNatronOfxImageEffectPropOpenGLContextData, false) > 0; // don't throw if the host does not support it
+#ifdef OFX_EXTENSIONS_NUCLEON
+      createContextData = outArgs.propGetDimension(kNucleonOfxImageEffectPropOpenGLContextData, false) > 0; // don't throw if the host does not support it
 #endif
 
       // and call the plugin client code
       void* v = effectInstance->contextAttached(createContextData);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       if(v) {
-        outArgs.propSetPointer(kNatronOfxImageEffectPropOpenGLContextData, v, false); // don't throw if the host does not support it
+        outArgs.propSetPointer(kNucleonOfxImageEffectPropOpenGLContextData, v, false); // don't throw if the host does not support it
       }
 #endif
     }
@@ -4645,8 +4645,8 @@ namespace OFX {
     {
       ImageEffect *effectInstance = retrieveImageEffectPointer(handle);
 
-#ifdef OFX_EXTENSIONS_NATRON
-      void* contextData = inArgs.propGetPointer(kNatronOfxImageEffectPropOpenGLContextData, false);
+#ifdef OFX_EXTENSIONS_NUCLEON
+      void* contextData = inArgs.propGetPointer(kNucleonOfxImageEffectPropOpenGLContextData, false);
 #else
       void* contextData = NULL;
 #endif
@@ -4877,7 +4877,7 @@ namespace OFX {
     }
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief Action called in place of a render to recover a distortion function from an effect. */
     static
     bool
@@ -5324,7 +5324,7 @@ namespace OFX {
             stat = kOfxStatOK;
         }
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         else if(action == kOfxImageEffectActionGetInverseDistortion) {
           checkMainHandles(actionRaw, handleRaw, inArgsRaw, outArgsRaw, false, false, false);
 

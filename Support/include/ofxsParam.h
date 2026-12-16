@@ -57,8 +57,8 @@ each represent the actions that can be carried out on those particular OFX objec
 #include "nuke/camera.h"
 #include "nuke/fnPublicOfxExtensions.h"
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 #include "ofxOld.h" // required for kOfxParamDoubleTypeNormalised*
 
@@ -323,9 +323,9 @@ namespace OFX {
         void setLayoutHint(const ELayoutHint layoutHint, int padWidth = 0);
 #endif
         
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         /** @brief When set to true, the parameter is specific to an effect instance of the plug-in and should have a
-         unique representation for each instance. See descripton of kNatronOfxImageEffectContextTracker for more details
+         unique representation for each instance. See descripton of kNucleonOfxImageEffectContextTracker for more details
          on multiple instances and difference between shared and specific parameters.*/
         void setInstanceSpecific(bool isSpecific);
 
@@ -348,7 +348,7 @@ namespace OFX {
         /*Set the label of the parameter that should be displayed on the host viewport*/
         void setInViewportLabel(const std::string& label);
 
-        /*Set whether the parameter should be secret or not in the host viewport. This is only relevant if the parameter has been added to the kNatronOfxImageEffectPropInViewerContextParamsOrder property on the image effect descriptor.*/
+        /*Set whether the parameter should be secret or not in the host viewport. This is only relevant if the parameter has been added to the kNucleonOfxImageEffectPropInViewerContextParamsOrder property on the image effect descriptor.*/
         void setInViewportIsSecret(bool secret);
 #endif
         
@@ -583,7 +583,7 @@ namespace OFX {
     public :
       
       
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         enum RectangleParamPartEnum
         {
           eRectangleParamPartNone,
@@ -633,7 +633,7 @@ namespace OFX {
 
     public :
       
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         /**
          * @brief Set the (1-based) matrix row
          **/
@@ -745,8 +745,8 @@ namespace OFX {
         /** @brief set the default value */
         void setDefault(bool v);
 
-#ifdef OFX_EXTENSIONS_NATRON
-      /*If called, the parameter will be defined as an action in the host viewport toolbar. The parameter should be added to a group on which the property kNatronOfxParamPropInViewerContextIsInToolbar was set to 1 */
+#ifdef OFX_EXTENSIONS_NUCLEON
+      /*If called, the parameter will be defined as an action in the host viewport toolbar. The parameter should be added to a group on which the property kNucleonOfxParamPropInViewerContextIsInToolbar was set to 1 */
         void setAsInViewportToolbuttonAction();
 
       /*If called, the boolean parameter will be represented as a toggable button instead of a checkbox*/
@@ -793,7 +793,7 @@ namespace OFX {
                           const std::vector<std::string>& newEntriesLabels = std::vector<std::string>(),
                           const std::vector<std::string>& newEntriesIDS = std::vector<std::string>());
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         /** @brief whether the menu should be cascading, and each option contains a slash-separated path to the item, defaults to false. */
         void setCascading(const bool v);
 
@@ -852,7 +852,7 @@ namespace OFX {
         void setAsTab();
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       /*tells if a group parameter can be displayed as a dialog by the host when its kOfxParamPropGroupOpen
        property is set to 1.*/
         void setAsDialog();
@@ -889,7 +889,7 @@ namespace OFX {
         /** @brief dummy page positioning parameter to be passed to @ref OFX::PageParamDescriptor::addChild */
         static DummyParamDescriptor gSkipColumn;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       /*If called, the page will be defined as a Toolbar in the host viewport.*/
       void setAsInViewportToolbar();
 #endif
@@ -910,7 +910,7 @@ namespace OFX {
         friend class ParamSetDescriptor;
     public :
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       /*If called, the host can add an entry in the shortcut editor for this parameter when the user is using the viewport.
        The default value for the shortcut may be specified on the ImageEffectDescriptor by calling the function setDefaultParamInViewportShortcut()*/
       void setInViewportCanHaveShortcut();
@@ -958,7 +958,7 @@ namespace OFX {
         
         void setInteractDescriptor(ParamInteractDescriptor* desc);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         bool supportsPeriodic();
 
         void setPeriodic(bool periodic);
@@ -1265,11 +1265,11 @@ namespace OFX {
         
         bool getHostHasNativeOverlayHandle() const;
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       /*Set the label of the parameter that should be displayed on the host viewport*/
       void setInViewportLabel(const std::string& label);
 
-      /*Set whether the parameter should be secret or not in the host viewport. This is only relevant if the parameter has been added to the kNatronOfxImageEffectPropInViewerContextParamsOrder property on the image effect descriptor.*/
+      /*Set whether the parameter should be secret or not in the host viewport. This is only relevant if the parameter has been added to the kNucleonOfxImageEffectPropInViewerContextParamsOrder property on the image effect descriptor.*/
       void setInViewportIsSecret(bool secret);
 #endif
 
@@ -1922,7 +1922,7 @@ namespace OFX {
         /** @brief get the option label */
         void getOption(int ix, std::string &v);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 
         /** @brief set an option enum */
         void setEnum(int item, const std::string &name);
@@ -1939,7 +1939,7 @@ namespace OFX {
                           const std::vector<std::string>& newEntriesHint = std::vector<std::string>(),
                           const std::vector<std::string>& newEntriesEnum = std::vector<std::string>());
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         /** @brief whether the menu should be cascading, and each option contains a slash-separated path to the item, defaults to false. */
         bool getIsCascading(void);
 

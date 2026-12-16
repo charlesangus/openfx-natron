@@ -180,7 +180,7 @@ int main(int argc, char **argv)
       stat = instance->beginRenderAction(0, numFramesToRender, 1.0, false, renderScale, /*sequential=*/true, /*interactive=*/false,
 #                                        ifdef OFX_SUPPORTS_OPENGLRENDER
                                          /*openGLRender=*/false,
-#                                        ifdef OFX_EXTENSIONS_NATRON
+#                                        ifdef OFX_EXTENSIONS_NUCLEON
                                          /*contextData=*/NULL,
 #                                        endif
 #                                        endif
@@ -220,7 +220,7 @@ int main(int argc, char **argv)
           stat = instance->renderAction(t,kOfxImageFieldBoth,renderWindow, renderScale, /*sequential=*/true, /*interactive=*/false,
 #                                        ifdef OFX_SUPPORTS_OPENGLRENDER
                                         /*openGLRender=*/false,
-#                                        ifdef OFX_EXTENSIONS_NATRON
+#                                        ifdef OFX_EXTENSIONS_NUCLEON
                                         /*contextData=*/NULL,
 #                                        endif
 #                                        endif
@@ -247,7 +247,7 @@ int main(int argc, char **argv)
           instance->renderAction(t,kOfxImageFieldBoth,renderWindow, renderScale, /*sequential=*/true, /*interactive=*/false,
 #                                ifdef OFX_SUPPORTS_OPENGLRENDER
                                  /*openGLRender=*/false,
-#                                ifdef OFX_EXTENSIONS_NATRON
+#                                ifdef OFX_EXTENSIONS_NUCLEON
                                  /*contextData=*/NULL,
 #                                endif
 #                                endif
@@ -284,7 +284,7 @@ int main(int argc, char **argv)
                                         false, // bool     interactiveRender,
 #                                    ifdef OFX_SUPPORTS_OPENGLRENDER
                                         false, // bool     openGLRender,
-#                                     ifdef OFX_EXTENSIONS_NATRON
+#                                     ifdef OFX_EXTENSIONS_NUCLEON
                                         NULL, // void*    contextData,
 #                                     endif
 #                                    endif
@@ -316,7 +316,7 @@ int main(int argc, char **argv)
       instance->endRenderAction(0, numFramesToRender, 1.0, false, renderScale, /*sequential=*/true, /*interactive=*/false,
 #                               ifdef OFX_SUPPORTS_OPENGLRENDER
                                 /*openGLRender=*/false,
-#                               ifdef OFX_EXTENSIONS_NATRON
+#                               ifdef OFX_EXTENSIONS_NUCLEON
                                 /*contextData=*/NULL,
 #                               endif
 #                               endif

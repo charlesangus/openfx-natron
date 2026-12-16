@@ -71,8 +71,8 @@ of the direct OFX objects and any library side only functions.
 #ifdef OFX_EXTENSIONS_TUTTLE
 #include "tuttle/ofxReadWrite.h"
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-#include "ofxNatron.h"
+#ifdef OFX_EXTENSIONS_NUCLEON
+#include "ofxNucleon.h"
 #endif
 
 /** @brief Nasty macro used to define empty protected copy ctors and assign ops */
@@ -131,7 +131,7 @@ namespace OFX {
     eContextReader,
     eContextWriter,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     eContextTracker
 #endif
   };
@@ -159,7 +159,7 @@ namespace OFX {
     ePixelComponentMotionVectors,
     ePixelComponentStereoDisparity,
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     ePixelComponentXY,
 #endif
     ePixelComponentCustom ///< some non standard pixel type
@@ -265,7 +265,7 @@ namespace OFX {
     eNativeOriginCenter
   };
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
 
   enum ShortcutModifierEnum
   {
@@ -309,8 +309,8 @@ namespace OFX {
 
   const char* mapPixelComponentEnumToStr(PixelComponentEnum pixelComponent) OFX_THROW(std::invalid_argument);
 
-#if defined(OFX_EXTENSIONS_NATRON)
-  /** @brief extract a custom Natron plane defined in the multi-plane extension from the kOfxImageEffectPropComponents property value, @see getPixelComponentsProperty() */
+#if defined(OFX_EXTENSIONS_NUCLEON)
+  /** @brief extract a custom Nucleon plane defined in the multi-plane extension from the kOfxImageEffectPropComponents property value, @see getPixelComponentsProperty() */
  bool extractCustomPlane(const std::string& comp, std::string* layerName, std::string* layerLabel, std::string* channelsLabel, std::vector<std::string>* channels);
 #endif
 
@@ -500,8 +500,8 @@ namespace OFX {
     bool supportsProgressSuite;
     bool supportsTimeLineSuite;
     bool supportsMessageSuiteV2;
-#ifdef OFX_EXTENSIONS_NATRON
-    bool isNatron;
+#ifdef OFX_EXTENSIONS_NUCLEON
+    bool isNucleon;
     bool supportsDynamicChoices;
     bool supportsCascadingChoices;
     bool supportsChannelSelector;
@@ -570,7 +570,7 @@ namespace OFX {
     /** @brief set the label properties */
     void setLabels(const std::string &label, const std::string &shortLabel, const std::string &longLabel);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief set the secretness of the clip, defaults to false */
     void setIsSecret(bool v);
 
@@ -647,7 +647,7 @@ namespace OFX {
     /** @brief set the label properties */
     void setLabels(const std::string &label, const std::string &shortLabel, const std::string &longLabel);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief set the secretness of the camera, defaults to false */
     void setIsSecret(bool v);
 
@@ -782,7 +782,7 @@ namespace OFX {
     /** @brief How thread safe is the plugin, defaults to eRenderInstanceSafe */
     void setRenderThreadSafety(RenderSafetyEnum v);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief Indicates if the plug-in can make use of multiple CPU threads within a single call
      of the kOfxImageEffectActionRender action, for instance by using the multi-thread suite.*/
     void setUsesMultiThreading(bool isMultiThreaded);
@@ -847,7 +847,7 @@ namespace OFX {
       void setIsViewInvariant(ViewInvarianceLevelEnum v);
 #endif
       
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
       /** @brief Indicates if the host may add a mask that will be handled automatically. */
       void setHostMaskingEnabled(bool enabled);
       
@@ -861,7 +861,7 @@ namespace OFX {
       /** @brief The current selection rectangle drawn by the user on the host viewport.
 
        This property is refreshed whenever calling the kOfxActionInstanceChanged action 
-       for the parameter kNatronOfxParamSelectionRectangleState to let the plug-in a change
+       for the parameter kNucleonOfxParamSelectionRectangleState to let the plug-in a change
        to correctly synchronized its selection.
        */
       OfxRectI getSelectionRectangle();
@@ -876,7 +876,7 @@ namespace OFX {
        
        This should be called in describeInContext().
        It sets the properties kOfxParamPropUseHostOverlayHandle on each parameter,
-       and kNatronOfxPropNativeOverlays on the effect descriptor. */
+       and kNucleonOfxPropNativeOverlays on the effect descriptor. */
       void addNativeOverlayInteractForParameters(const std::string& interactType, const std::list<ParamDescriptor*>& parameters);
 #endif
 
@@ -916,7 +916,7 @@ namespace OFX {
     virtual void setHWNDInteractDescriptor(HWNDInteractDescriptor* desc);
 #endif // #if defined(WIN32) || defined(WIN64)
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief indicate that a plugin or host can handle distortion function effects */
   void setCanDistort(bool v);
 
@@ -958,7 +958,7 @@ namespace OFX {
     double _transform[9];                    /**< @brief a 2D transform to apply to the image */
     bool _transformIsIdentity;
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     OfxInverseDistortionFunctionV1 _inverseDistortionFunction;
     const void* _inverseDistortionFunctionData;
 #endif
@@ -1028,7 +1028,7 @@ namespace OFX {
     bool getTransformIsIdentity() const { return _transformIsIdentity; }
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief the 2D distortion function attached to this image. */
     OfxInverseDistortionFunctionV1 getInverseDistortionFunction(const void** distortionFunctionData) const {
       *distortionFunctionData = _inverseDistortionFunctionData;
@@ -1152,7 +1152,7 @@ namespace OFX {
     /** @brief returns the clip name */
     const std::string &getName(void) const {return _clipName;}
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief set the label property in a clip */
     void setLabel(const std::string &label);
 
@@ -1367,7 +1367,7 @@ namespace OFX {
     /** @brief returns the camera name */
     const std::string &getName(void) const {return _cameraName;}
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief set the label property in a camera */
     void setLabel(const std::string &label);
 
@@ -1449,7 +1449,7 @@ namespace OFX {
 #endif
 #ifdef OFX_SUPPORTS_OPENGLRENDER
     bool      openGLEnabled;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     void*     openGLContextData;
 #endif
 #endif
@@ -1497,7 +1497,7 @@ namespace OFX {
 #endif
 #ifdef OFX_SUPPORTS_OPENGLRENDER
     bool      openGLEnabled;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     void*     openGLContextData;
 #endif
 #endif
@@ -1522,7 +1522,7 @@ namespace OFX {
 #endif
 #ifdef OFX_SUPPORTS_OPENGLRENDER
     bool      openGLEnabled;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     void*     openGLContextData;
 #endif
 #endif
@@ -1587,7 +1587,7 @@ namespace OFX {
   };
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
   /** @brief POD struct to pass arguments into @ref OFX::ImageEffect::getInverseDistortion */
   struct DistortionArguments {
     double    time;
@@ -1786,7 +1786,7 @@ namespace OFX {
     */
     void setOutputFielding(FieldEnum v);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief Sets the output format in pixel coordinates.
      Default to first non optional input clip format
      */
@@ -1933,7 +1933,7 @@ namespace OFX {
     bool getCanTransform() const;
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief indicate that a plugin or host can handle distortion function effects */
     void setCanDistort(bool v);
 
@@ -2185,7 +2185,7 @@ img->getField(), args.fieldToRender
     int getViewCount() const;
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     /** @brief Implement if you effect can apply a 2D distortion.
      In the generic form, the distortion function pointer must be set and a pointer to the data that should be passed back
      to the function. A free function must also be provided to free the data once the host does not need them any more.
